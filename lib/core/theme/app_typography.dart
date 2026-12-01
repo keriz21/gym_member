@@ -4,6 +4,14 @@ import 'package:material_ui/material_ui.dart';
 
 /// Typography tokens from DESIGN.md for Kinetik Studio.
 abstract final class AppTypography {
+  static TextStyle get headlineLg => GoogleFonts.wixMadeforDisplay(
+    fontSize: 28,
+    fontWeight: FontWeight.w700,
+    height: 34 / 28,
+    letterSpacing: -0.3,
+    color: AppColors.onSurface,
+  );
+
   static TextStyle get headlineSm => GoogleFonts.wixMadeforDisplay(
     fontSize: 18,
     fontWeight: FontWeight.w600,
@@ -73,6 +81,15 @@ abstract final class AppTypography {
     fontWeight: FontWeight.w600,
     height: 34 / 28,
     letterSpacing: -0.5,
+    color: AppColors.onSurface,
+    fontFeatures: const [FontFeature.tabularFigures()],
+  );
+
+  static TextStyle get monoMd => GoogleFonts.splineSansMono(
+    fontSize: 16,
+    fontWeight: FontWeight.w600,
+    height: 22 / 16,
+    letterSpacing: 0,
     color: AppColors.onSurface,
     fontFeatures: const [FontFeature.tabularFigures()],
   );

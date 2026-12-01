@@ -7,7 +7,7 @@ abstract final class AppConstants {
   static const String defaultBranch = 'Kinetik Senopati';
 
   // TOTP QR Configuration
-  static const int totpPeriodSeconds = 180;
+  static const int totpPeriodSeconds = 60;
   static const int totpDigits = 6;
   static const double qrQuietZonePadding = 24.0;
 

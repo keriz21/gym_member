@@ -3,6 +3,8 @@ import 'package:gym_member/core/constants/app_constants.dart';
 import 'package:gym_member/core/theme/app_colors.dart';
 import 'package:gym_member/core/theme/app_typography.dart';
 import 'package:gym_member/features/home/presentation/providers/home_provider.dart';
+import 'package:gym_member/features/qr_access/presentation/providers/qr_access_provider.dart';
+import 'package:gym_member/features/qr_access/presentation/screens/qr_access_screen.dart';
 import 'package:gym_member/shared/widgets/kinetik_bottom_nav_bar.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -47,7 +49,7 @@ class HomeScreen extends ConsumerWidget {
                               _showComingSoon(context, 'Class Schedule');
                             },
                             onTodayClassTap: () {
-                              _showComingSoon(context, 'QR & NFC Access');
+                              _openQrAccess(context, QrEntryMode.classMode);
                             },
                           )
                         : _FitnessModePanel(
@@ -80,8 +82,20 @@ class HomeScreen extends ConsumerWidget {
           }
         },
         onQrTap: () {
-          _showComingSoon(context, 'QR & NFC Access');
+          final mode = activeMode == GymMode.classMode
+              ? QrEntryMode.classMode
+              : QrEntryMode.fitness;
+          _openQrAccess(context, mode);
         },
+      ),
+    );
+  }
+
+  void _openQrAccess(BuildContext context, QrEntryMode mode) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        fullscreenDialog: true,
+        builder: (_) => QrAccessScreen(initialEntryMode: mode),
       ),
     );
   }

@@ -23,4 +23,50 @@ void main() {
     expect(find.text('Explore Exercises'), findsOneWidget);
     expect(find.text('Equipment Catalog'), findsOneWidget);
   });
+
+  testWidgets('QR & NFC Access opens from bottom bar and simulates check-in', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const ProviderScope(
+        child: KinetikApp(),
+      ),
+    );
+
+    await tester.tap(find.text('QR'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    expect(find.text('QR & NFC Access'), findsOneWidget);
+    expect(find.text('LIVE'), findsOneWidget);
+    expect(find.text('Simulate Scan'), findsOneWidget);
+
+    await tester.tap(find.text('NFC Tap'));
+    await tester.pump();
+
+    expect(find.text('Ready for NFC Tap'), findsOneWidget);
+    expect(find.text('Simulate NFC Tap'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Simulate NFC Tap'));
+    await tester.tap(find.text('Simulate NFC Tap'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pump(const Duration(milliseconds: 300));
+
+    expect(find.text('Access Granted'), findsOneWidget);
+    expect(find.text('Done'), findsOneWidget);
+
+    await tester.tap(find.text('Done'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+
+    expect(find.text('Hi, Raka'), findsOneWidget);
+
+    // Reopen QR & NFC Access and verify timer resets to 01:00.
+    await tester.tap(find.text('QR'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+
+    expect(find.text('01:00'), findsOneWidget);
+  });
 }
