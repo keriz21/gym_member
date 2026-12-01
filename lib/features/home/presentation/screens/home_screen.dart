@@ -3,6 +3,8 @@ import 'package:gym_member/core/constants/app_constants.dart';
 import 'package:gym_member/core/theme/app_colors.dart';
 import 'package:gym_member/core/theme/app_typography.dart';
 import 'package:gym_member/features/classes/presentation/providers/classes_provider.dart';
+import 'package:gym_member/features/fitness/domain/fitness_models.dart';
+import 'package:gym_member/features/fitness/presentation/providers/fitness_provider.dart';
 import 'package:gym_member/features/home/presentation/providers/home_provider.dart';
 import 'package:gym_member/features/qr_access/presentation/providers/qr_access_provider.dart';
 import 'package:gym_member/features/qr_access/presentation/screens/qr_access_screen.dart';
@@ -59,10 +61,16 @@ class HomeScreen extends ConsumerWidget {
                           key: const ValueKey('fitness-panel'),
                           onExploreTap: () {
                             ref
+                                .read(fitnessProvider.notifier)
+                                .setSubTab(FitnessSubTab.explore);
+                            ref
                                 .read(selectedNavIndexProvider.notifier)
                                 .select(3);
                           },
                           onEquipmentTap: () {
+                            ref
+                                .read(fitnessProvider.notifier)
+                                .setSubTab(FitnessSubTab.equipment);
                             ref
                                 .read(selectedNavIndexProvider.notifier)
                                 .select(3);

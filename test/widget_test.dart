@@ -99,4 +99,33 @@ void main() {
     expect(find.text('Booked'), findsOneWidget);
     expect(find.text('5 left'), findsOneWidget);
   });
+
+  testWidgets('FitnessOpenGymScreen filters exercises and opens Equipment tab', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const ProviderScope(
+        child: KinetikApp(),
+      ),
+    );
+
+    await tester.tap(find.text('Fitness').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Open Gym'), findsOneWidget);
+    expect(find.text('24 / 60 active'), findsOneWidget);
+    expect(find.text('Incline Dumbbell Press'), findsOneWidget);
+
+    await tester.tap(find.text('Back'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Chest-Supported Row'), findsOneWidget);
+    expect(find.text('Incline Dumbbell Press'), findsNothing);
+
+    await tester.tap(find.text('Equipment'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Eleiko Half Racks (×6)'), findsOneWidget);
+    expect(find.text('Concept2 RowErg & SkiErg'), findsOneWidget);
+  });
 }

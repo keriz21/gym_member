@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gym_member/core/theme/app_colors.dart';
 import 'package:gym_member/core/theme/app_typography.dart';
 import 'package:gym_member/features/classes/presentation/screens/class_schedule_screen.dart';
+import 'package:gym_member/features/fitness/presentation/screens/fitness_open_gym_screen.dart';
 import 'package:gym_member/features/home/presentation/providers/home_provider.dart';
 import 'package:gym_member/features/home/presentation/screens/home_screen.dart';
 import 'package:gym_member/features/qr_access/presentation/providers/qr_access_provider.dart';
@@ -23,7 +24,7 @@ class MainShellScreen extends ConsumerWidget {
       body: switch (selectedIndex) {
         0 => const HomeScreen(),
         1 => const ClassScheduleScreen(),
-        3 => const _PlaceholderTab(title: 'Fitness & Open Gym'),
+        3 => const FitnessOpenGymScreen(),
         4 => const _PlaceholderTab(title: 'Visit History'),
         _ => const HomeScreen(),
       },
