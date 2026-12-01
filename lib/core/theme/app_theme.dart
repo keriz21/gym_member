@@ -1,8 +1,8 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:gym_member/core/constants/app_constants.dart';
 import 'package:gym_member/core/theme/app_colors.dart';
+import 'package:material_ui/material_ui.dart';
 
-/// Material 3 dark theme configuration for Kinetik Studio.
+/// Material 3 dark and light theme configurations for Kinetik Studio.
 abstract final class AppTheme {
   static ThemeData get darkTheme {
     const colorScheme = ColorScheme.dark(
@@ -11,6 +11,9 @@ abstract final class AppTheme {
       primaryContainer: AppColors.primaryContainer,
       onPrimaryContainer: AppColors.onPrimaryContainer,
       surface: AppColors.surface,
+      surfaceContainerLow: AppColors.surfaceContainerLow,
+      surfaceContainer: AppColors.surfaceContainer,
+      surfaceContainerHigh: AppColors.surfaceContainerHigh,
       onSurface: AppColors.onSurface,
       onSurfaceVariant: AppColors.onSurfaceVariant,
       outline: AppColors.outline,
@@ -48,6 +51,57 @@ abstract final class AppTheme {
       ),
       dividerTheme: const DividerThemeData(
         color: AppColors.outlineVariant,
+        thickness: 1,
+        space: 1,
+      ),
+    );
+  }
+
+  static ThemeData get lightTheme {
+    const colorScheme = ColorScheme.light(
+      primary: AppColors.lightPrimary,
+      onPrimary: AppColors.lightOnPrimary,
+      primaryContainer: AppColors.onPrimaryContainer,
+      onPrimaryContainer: AppColors.primaryContainer,
+      surface: AppColors.lightSurface,
+      surfaceContainerLow: AppColors.lightSurfaceContainerLow,
+      surfaceContainer: AppColors.lightSurfaceContainer,
+      surfaceContainerHigh: AppColors.lightSurfaceContainerHigh,
+      onSurface: AppColors.lightOnSurface,
+      onSurfaceVariant: AppColors.lightOnSurfaceVariant,
+      outline: AppColors.outline,
+      outlineVariant: AppColors.lightOutlineVariant,
+      error: AppColors.error,
+      onError: AppColors.lightOnPrimary,
+    );
+
+    return ThemeData(
+      useMaterial3: true,
+      brightness: Brightness.light,
+      colorScheme: colorScheme,
+      scaffoldBackgroundColor: AppColors.lightSurface,
+      cardTheme: CardThemeData(
+        color: AppColors.lightSurfaceContainer,
+        elevation: 0,
+        margin: EdgeInsets.zero,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppConstants.radiusLg),
+          side: const BorderSide(color: AppColors.lightOutlineVariant),
+        ),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.lightPrimary,
+          foregroundColor: AppColors.lightOnPrimary,
+          elevation: 0,
+          minimumSize: const Size.fromHeight(48),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppConstants.radiusMd),
+          ),
+        ),
+      ),
+      dividerTheme: const DividerThemeData(
+        color: AppColors.lightOutlineVariant,
         thickness: 1,
         space: 1,
       ),

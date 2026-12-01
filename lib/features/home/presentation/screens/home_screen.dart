@@ -6,6 +6,7 @@ import 'package:gym_member/features/classes/presentation/providers/classes_provi
 import 'package:gym_member/features/fitness/domain/fitness_models.dart';
 import 'package:gym_member/features/fitness/presentation/providers/fitness_provider.dart';
 import 'package:gym_member/features/home/presentation/providers/home_provider.dart';
+import 'package:gym_member/features/profile/presentation/screens/profile_screen.dart';
 import 'package:gym_member/features/qr_access/presentation/providers/qr_access_provider.dart';
 import 'package:gym_member/features/qr_access/presentation/screens/qr_access_screen.dart';
 import 'package:material_ui/material_ui.dart';
@@ -23,7 +24,15 @@ class HomeScreen extends ConsumerWidget {
 
     return Column(
       children: [
-        const _TopGreetingHeader(),
+        _TopGreetingHeader(
+          onProfileTap: () {
+            Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const ProfileScreen(),
+              ),
+            );
+          },
+        ),
         Expanded(
           child: SingleChildScrollView(
             padding: const EdgeInsets.symmetric(
@@ -96,15 +105,19 @@ class HomeScreen extends ConsumerWidget {
 }
 
 class _TopGreetingHeader extends StatelessWidget {
-  const _TopGreetingHeader();
+  const _TopGreetingHeader({required this.onProfileTap});
+
+  final VoidCallback onProfileTap;
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+
     return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.surface,
+      decoration: BoxDecoration(
+        color: colors.surface,
         border: Border(
-          bottom: BorderSide(color: AppColors.outlineVariant),
+          bottom: BorderSide(color: colors.outlineVariant),
         ),
       ),
       child: SafeArea(
@@ -117,37 +130,48 @@ class _TopGreetingHeader extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Row(
-                children: [
-                  Container(
-                    width: _Constants.avatarSize,
-                    height: _Constants.avatarSize,
-                    decoration: BoxDecoration(
-                      color: AppColors.surfaceContainerHigh,
-                      shape: BoxShape.circle,
-                      border: Border.all(color: AppColors.outlineVariant),
-                    ),
-                    alignment: Alignment.center,
-                    child: Text(
-                      'R',
-                      style: AppTypography.titleMd.copyWith(
-                        color: AppColors.primary,
+              InkWell(
+                onTap: onProfileTap,
+                borderRadius: BorderRadius.circular(AppConstants.radiusMd),
+                child: Row(
+                  children: [
+                    Container(
+                      width: _Constants.avatarSize,
+                      height: _Constants.avatarSize,
+                      decoration: BoxDecoration(
+                        color: colors.surfaceContainerHigh,
+                        shape: BoxShape.circle,
+                        border: Border.all(color: colors.outlineVariant),
+                      ),
+                      alignment: Alignment.center,
+                      child: Text(
+                        'R',
+                        style: AppTypography.titleMd.copyWith(
+                          color: colors.primary,
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(width: AppConstants.gutterMd),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('Hi, Raka', style: AppTypography.headlineSm),
-                      const SizedBox(height: 2),
-                      Text(
-                        AppConstants.defaultBranch,
-                        style: AppTypography.bodySm,
-                      ),
-                    ],
-                  ),
-                ],
+                    const SizedBox(width: AppConstants.gutterMd),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Hi, Raka',
+                          style: AppTypography.headlineSm.copyWith(
+                            color: colors.onSurface,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          AppConstants.defaultBranch,
+                          style: AppTypography.bodySm.copyWith(
+                            color: colors.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
               const _StatusBadge(
                 label: 'Active',

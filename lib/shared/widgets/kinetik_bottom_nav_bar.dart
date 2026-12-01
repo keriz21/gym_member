@@ -18,16 +18,18 @@ class KinetikBottomNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+
     return Stack(
       clipBehavior: Clip.none,
       alignment: Alignment.topCenter,
       children: [
         Container(
           margin: const EdgeInsets.only(top: _Constants.qrProtrusion),
-          decoration: const BoxDecoration(
-            color: AppColors.surfaceContainerLow,
+          decoration: BoxDecoration(
+            color: colors.surfaceContainerLow,
             border: Border(
-              top: BorderSide(color: AppColors.outlineVariant),
+              top: BorderSide(color: colors.outlineVariant),
             ),
           ),
           child: SafeArea(

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gym_member/app.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets('HomeScreen renders Class Mode and switches to Fitness Mode', (
@@ -147,5 +148,32 @@ void main() {
     expect(find.text('November 2026'), findsOneWidget);
     expect(find.text('Pilates Reformer'), findsOneWidget);
     expect(find.text('Vinyasa Flow Yoga'), findsOneWidget);
+  });
+
+  testWidgets('ProfileScreen opens from Home and toggles Dark Mode', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const ProviderScope(
+        child: KinetikApp(),
+      ),
+    );
+
+    await tester.tap(find.text('R'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Profile'), findsOneWidget);
+    expect(find.text('Raka Pratama'), findsOneWidget);
+    expect(find.text('Dark Mode'), findsOneWidget);
+    expect(find.text('Dark Boutique theme active'), findsOneWidget);
+
+    await tester.tap(find.text('Dark Mode'));
+    await tester.pumpAndSettle();
+
+    // Tap the Switch widget to toggle light mode.
+    await tester.tap(find.byType(Switch));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Light theme active'), findsOneWidget);
   });
 }

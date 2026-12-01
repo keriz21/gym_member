@@ -39,4 +39,15 @@ abstract final class AppColors {
   static const Color onError = Color(0xFF1C1C1C);
   static const Color errorContainer = Color(0xFF68000A);
   static const Color onErrorContainer = Color(0xFFFFB3AD);
+
+  // Light Mode Surfaces & Typography
+  static const Color lightSurface = Color(0xFFF6F7F9);
+  static const Color lightSurfaceContainerLow = Color(0xFFFFFFFF);
+  static const Color lightSurfaceContainer = Color(0xFFFFFFFF);
+  static const Color lightSurfaceContainerHigh = Color(0xFFECEEF2);
+  static const Color lightOnSurface = Color(0xFF0D0E11);
+  static const Color lightOnSurfaceVariant = Color(0xFF5A6070);
+  static const Color lightOutlineVariant = Color(0xFFDCDFE6);
+  static const Color lightPrimary = Color(0xFF5A7D00);
+  static const Color lightOnPrimary = Color(0xFFFFFFFF);
 }

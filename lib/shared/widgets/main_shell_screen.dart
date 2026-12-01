@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:gym_member/core/theme/app_colors.dart';
 import 'package:gym_member/features/classes/presentation/screens/class_schedule_screen.dart';
 import 'package:gym_member/features/fitness/presentation/screens/fitness_open_gym_screen.dart';
 import 'package:gym_member/features/history/presentation/screens/visit_history_screen.dart';
@@ -20,7 +19,7 @@ class MainShellScreen extends ConsumerWidget {
     final activeMode = ref.watch(homeModeProvider);
 
     return Scaffold(
-      backgroundColor: AppColors.surface,
+      backgroundColor: Theme.of(context).colorScheme.surface,
       body: switch (selectedIndex) {
         0 => const HomeScreen(),
         1 => const ClassScheduleScreen(),
