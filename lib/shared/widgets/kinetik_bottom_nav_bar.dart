@@ -3,7 +3,7 @@ import 'package:gym_member/core/theme/app_colors.dart';
 import 'package:gym_member/core/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Universal 5-slot bottom navigation bar with centered Electric Lime QR CTA.
+/// Universal 5-slot bottom navigation bar with elevated rounded QR CTA.
 class KinetikBottomNavBar extends StatelessWidget {
   const KinetikBottomNavBar({
     super.key,
@@ -18,65 +18,76 @@ class KinetikBottomNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.surfaceContainerLow,
-        border: Border(
-          top: BorderSide(color: AppColors.outlineVariant),
-        ),
-      ),
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppConstants.gutterSm,
-            vertical: AppConstants.gutterSm,
+    return Stack(
+      clipBehavior: Clip.none,
+      alignment: Alignment.topCenter,
+      children: [
+        Container(
+          margin: const EdgeInsets.only(top: _Constants.qrProtrusion),
+          decoration: const BoxDecoration(
+            color: AppColors.surfaceContainerLow,
+            border: Border(
+              top: BorderSide(color: AppColors.outlineVariant),
+            ),
           ),
-          child: Row(
-            children: [
-              Expanded(
-                child: _NavTabItem(
-                  icon: Icons.home_outlined,
-                  activeIcon: Icons.home_rounded,
-                  label: 'Home',
-                  isSelected: selectedIndex == 0,
-                  onTap: () => onTabSelected(0),
-                ),
+          child: SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppConstants.gutterSm,
+                vertical: AppConstants.gutterSm,
               ),
-              Expanded(
-                child: _NavTabItem(
-                  icon: Icons.calendar_today_outlined,
-                  activeIcon: Icons.calendar_today,
-                  label: 'Classes',
-                  isSelected: selectedIndex == 1,
-                  onTap: () => onTabSelected(1),
-                ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: _NavTabItem(
+                      icon: Icons.home_outlined,
+                      activeIcon: Icons.home_rounded,
+                      label: 'Home',
+                      isSelected: selectedIndex == 0,
+                      onTap: () => onTabSelected(0),
+                    ),
+                  ),
+                  Expanded(
+                    child: _NavTabItem(
+                      icon: Icons.calendar_today_outlined,
+                      activeIcon: Icons.calendar_today,
+                      label: 'Classes',
+                      isSelected: selectedIndex == 1,
+                      onTap: () => onTabSelected(1),
+                    ),
+                  ),
+                  const Expanded(
+                    child: SizedBox(height: _Constants.tabHeight),
+                  ),
+                  Expanded(
+                    child: _NavTabItem(
+                      icon: Icons.fitness_center_outlined,
+                      activeIcon: Icons.fitness_center,
+                      label: 'Fitness',
+                      isSelected: selectedIndex == 3,
+                      onTap: () => onTabSelected(3),
+                    ),
+                  ),
+                  Expanded(
+                    child: _NavTabItem(
+                      icon: Icons.history_outlined,
+                      activeIcon: Icons.history,
+                      label: 'History',
+                      isSelected: selectedIndex == 4,
+                      onTap: () => onTabSelected(4),
+                    ),
+                  ),
+                ],
               ),
-              Expanded(
-                child: _CenterQrButton(onTap: onQrTap),
-              ),
-              Expanded(
-                child: _NavTabItem(
-                  icon: Icons.fitness_center_outlined,
-                  activeIcon: Icons.fitness_center,
-                  label: 'Fitness',
-                  isSelected: selectedIndex == 3,
-                  onTap: () => onTabSelected(3),
-                ),
-              ),
-              Expanded(
-                child: _NavTabItem(
-                  icon: Icons.history_outlined,
-                  activeIcon: Icons.history,
-                  label: 'History',
-                  isSelected: selectedIndex == 4,
-                  onTap: () => onTabSelected(4),
-                ),
-              ),
-            ],
+            ),
           ),
         ),
-      ),
+        Positioned(
+          top: 0,
+          child: _CenterQrButton(onTap: onQrTap),
+        ),
+      ],
     );
   }
 }
@@ -106,7 +117,7 @@ class _NavTabItem extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(AppConstants.radiusMd),
       child: SizedBox(
-        height: 48,
+        height: _Constants.tabHeight,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -136,28 +147,37 @@ class _CenterQrButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: AppColors.primary,
-      borderRadius: BorderRadius.circular(AppConstants.radiusLg),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(AppConstants.radiusLg),
-        child: SizedBox(
-          height: 48,
+    return Container(
+      width: _Constants.qrButtonSize,
+      height: _Constants.qrButtonSize,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(
+          color: AppColors.surface,
+          width: 3,
+        ),
+      ),
+      child: Material(
+        color: AppColors.primary,
+        shape: const CircleBorder(),
+        child: InkWell(
+          onTap: onTap,
+          customBorder: const CircleBorder(),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               const Icon(
                 Icons.qr_code_2,
-                size: 24,
+                size: 26,
                 color: AppColors.onPrimary,
               ),
-              const SizedBox(height: 2),
               Text(
                 'QR',
                 style: AppTypography.labelSm.copyWith(
+                  fontSize: 10,
+                  height: 1.1,
                   color: AppColors.onPrimary,
-                  fontWeight: FontWeight.w600,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ],
@@ -166,4 +186,10 @@ class _CenterQrButton extends StatelessWidget {
       ),
     );
   }
+}
+
+abstract final class _Constants {
+  static const double tabHeight = 48.0;
+  static const double qrButtonSize = 62.0;
+  static const double qrProtrusion = 16.0;
 }

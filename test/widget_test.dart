@@ -69,4 +69,34 @@ void main() {
 
     expect(find.text('01:00'), findsOneWidget);
   });
+
+  testWidgets('ClassScheduleScreen filters and toggles booking', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const ProviderScope(
+        child: KinetikApp(),
+      ),
+    );
+
+    await tester.tap(find.text('Classes'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Class Schedule'), findsOneWidget);
+    expect(find.text('6 left'), findsOneWidget);
+    expect(find.text('Pilates Reformer'), findsOneWidget);
+    expect(find.text('Vinyasa Flow Yoga'), findsOneWidget);
+
+    await tester.tap(find.text('Yoga'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Vinyasa Flow Yoga'), findsOneWidget);
+    expect(find.text('Pilates Reformer'), findsNothing);
+
+    await tester.tap(find.text('Book'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Booked'), findsOneWidget);
+    expect(find.text('5 left'), findsOneWidget);
+  });
 }

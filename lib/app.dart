@@ -1,6 +1,6 @@
 import 'package:gym_member/core/constants/app_constants.dart';
 import 'package:gym_member/core/theme/app_theme.dart';
-import 'package:gym_member/features/home/presentation/screens/home_screen.dart';
+import 'package:gym_member/shared/widgets/main_shell_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Root application widget for Kinetik Studio.
@@ -13,7 +13,7 @@ class KinetikApp extends StatelessWidget {
       title: AppConstants.appName,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.darkTheme,
-      home: const HomeScreen(),
+      home: const MainShellScreen(),
     );
   }
 }

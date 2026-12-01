@@ -2,10 +2,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gym_member/core/constants/app_constants.dart';
 import 'package:gym_member/core/theme/app_colors.dart';
 import 'package:gym_member/core/theme/app_typography.dart';
+import 'package:gym_member/features/classes/presentation/providers/classes_provider.dart';
 import 'package:gym_member/features/home/presentation/providers/home_provider.dart';
 import 'package:gym_member/features/qr_access/presentation/providers/qr_access_provider.dart';
 import 'package:gym_member/features/qr_access/presentation/screens/qr_access_screen.dart';
-import 'package:gym_member/shared/widgets/kinetik_bottom_nav_bar.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Home screen with dual-mode switcher (Class & Fitness / Open Gym).
@@ -15,79 +15,65 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final activeMode = ref.watch(homeModeProvider);
-    final selectedNavIndex = ref.watch(selectedNavIndexProvider);
+    final remainingQuota = ref.watch(
+      classesProvider.select((s) => s.remainingQuota),
+    );
 
-    return Scaffold(
-      backgroundColor: AppColors.surface,
-      body: Column(
-        children: [
-          const _TopGreetingHeader(),
-          Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppConstants.pageMargin,
-                vertical: AppConstants.gutterXl,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _GymModeSwitcher(
-                    activeMode: activeMode,
-                    onModeChanged: (mode) {
-                      ref.read(homeModeProvider.notifier).setMode(mode);
-                    },
-                  ),
-                  const SizedBox(height: AppConstants.gutterXl),
-                  AnimatedSwitcher(
-                    duration: AppConstants.fastMotion,
-                    switchInCurve: Curves.easeOut,
-                    switchOutCurve: Curves.easeIn,
-                    child: activeMode == GymMode.classMode
-                        ? _ClassModePanel(
-                            key: const ValueKey('class-panel'),
-                            onViewScheduleTap: () {
-                              _showComingSoon(context, 'Class Schedule');
-                            },
-                            onTodayClassTap: () {
-                              _openQrAccess(context, QrEntryMode.classMode);
-                            },
-                          )
-                        : _FitnessModePanel(
-                            key: const ValueKey('fitness-panel'),
-                            onExploreTap: () {
-                              _showComingSoon(context, 'Explore Exercises');
-                            },
-                            onEquipmentTap: () {
-                              _showComingSoon(context, 'Equipment Catalog');
-                            },
-                          ),
-                  ),
-                ],
-              ),
+    return Column(
+      children: [
+        const _TopGreetingHeader(),
+        Expanded(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppConstants.pageMargin,
+              vertical: AppConstants.gutterXl,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _GymModeSwitcher(
+                  activeMode: activeMode,
+                  onModeChanged: (mode) {
+                    ref.read(homeModeProvider.notifier).setMode(mode);
+                  },
+                ),
+                const SizedBox(height: AppConstants.gutterXl),
+                AnimatedSwitcher(
+                  duration: AppConstants.fastMotion,
+                  switchInCurve: Curves.easeOut,
+                  switchOutCurve: Curves.easeIn,
+                  child: activeMode == GymMode.classMode
+                      ? _ClassModePanel(
+                          key: const ValueKey('class-panel'),
+                          remainingQuota: remainingQuota,
+                          onViewScheduleTap: () {
+                            ref
+                                .read(selectedNavIndexProvider.notifier)
+                                .select(1);
+                          },
+                          onTodayClassTap: () {
+                            _openQrAccess(context, QrEntryMode.classMode);
+                          },
+                        )
+                      : _FitnessModePanel(
+                          key: const ValueKey('fitness-panel'),
+                          onExploreTap: () {
+                            ref
+                                .read(selectedNavIndexProvider.notifier)
+                                .select(3);
+                          },
+                          onEquipmentTap: () {
+                            ref
+                                .read(selectedNavIndexProvider.notifier)
+                                .select(3);
+                          },
+                        ),
+                ),
+              ],
             ),
           ),
-        ],
-      ),
-      bottomNavigationBar: KinetikBottomNavBar(
-        selectedIndex: selectedNavIndex,
-        onTabSelected: (index) {
-          ref.read(selectedNavIndexProvider.notifier).select(index);
-          if (index != 0) {
-            final labels = {
-              1: 'Class Schedule',
-              3: 'Fitness & Open Gym',
-              4: 'Visit History',
-            };
-            _showComingSoon(context, labels[index] ?? 'Feature');
-          }
-        },
-        onQrTap: () {
-          final mode = activeMode == GymMode.classMode
-              ? QrEntryMode.classMode
-              : QrEntryMode.fitness;
-          _openQrAccess(context, mode);
-        },
-      ),
+        ),
+      ],
     );
   }
 
@@ -98,18 +84,6 @@ class HomeScreen extends ConsumerWidget {
         builder: (_) => QrAccessScreen(initialEntryMode: mode),
       ),
     );
-  }
-
-  void _showComingSoon(BuildContext context, String featureName) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text('$featureName akan segera hadir'),
-          backgroundColor: AppColors.surfaceContainerHigh,
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
   }
 }
 
@@ -272,10 +246,12 @@ class _ModeTabButton extends StatelessWidget {
 class _ClassModePanel extends StatelessWidget {
   const _ClassModePanel({
     super.key,
+    required this.remainingQuota,
     required this.onViewScheduleTap,
     required this.onTodayClassTap,
   });
 
+  final int remainingQuota;
   final VoidCallback onViewScheduleTap;
   final VoidCallback onTodayClassTap;
 
@@ -286,10 +262,10 @@ class _ClassModePanel extends StatelessWidget {
       children: [
         const _SectionLabel(title: 'CLASS PACK'),
         const SizedBox(height: AppConstants.gutterMd),
-        const _ClassPackCard(
+        _ClassPackCard(
           packName: '10-Class Studio Pack',
           validUntil: 'Valid until Dec 28, 2026',
-          remainingSessions: 6,
+          remainingSessions: remainingQuota,
           totalSessions: 10,
         ),
         const SizedBox(height: AppConstants.gutterXl),

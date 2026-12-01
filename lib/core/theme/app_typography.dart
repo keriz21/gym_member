@@ -12,6 +12,14 @@ abstract final class AppTypography {
     color: AppColors.onSurface,
   );
 
+  static TextStyle get headlineMd => GoogleFonts.wixMadeforDisplay(
+    fontSize: 22,
+    fontWeight: FontWeight.w600,
+    height: 28 / 22,
+    letterSpacing: -0.2,
+    color: AppColors.onSurface,
+  );
+
   static TextStyle get headlineSm => GoogleFonts.wixMadeforDisplay(
     fontSize: 18,
     fontWeight: FontWeight.w600,
