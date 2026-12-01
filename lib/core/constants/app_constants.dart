@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Spacing, radius, and motion constants from DESIGN.md.
 abstract final class AppConstants {

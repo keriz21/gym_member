@@ -1,6 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gym_member/app.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
-  runApp(const KinetikApp());
+  runApp(
+    const ProviderScope(
+      child: KinetikApp(),
+    ),
+  );
 }

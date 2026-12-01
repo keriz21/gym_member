@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Color tokens for Kinetik Studio — Dark Boutique Fitness.
 abstract final class AppColors {
