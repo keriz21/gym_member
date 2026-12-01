@@ -128,4 +128,24 @@ void main() {
     expect(find.text('Eleiko Half Racks (×6)'), findsOneWidget);
     expect(find.text('Concept2 RowErg & SkiErg'), findsOneWidget);
   });
+
+  testWidgets('VisitHistoryScreen displays metrics, calendar, and logs', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const ProviderScope(
+        child: KinetikApp(),
+      ),
+    );
+
+    await tester.tap(find.text('History'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Visit History'), findsOneWidget);
+    expect(find.text('12 Visits'), findsOneWidget);
+    expect(find.text('4-Week Streak'), findsOneWidget);
+    expect(find.text('November 2026'), findsOneWidget);
+    expect(find.text('Pilates Reformer'), findsOneWidget);
+    expect(find.text('Vinyasa Flow Yoga'), findsOneWidget);
+  });
 }

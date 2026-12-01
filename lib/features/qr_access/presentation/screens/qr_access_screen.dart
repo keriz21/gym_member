@@ -5,6 +5,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gym_member/core/constants/app_constants.dart';
 import 'package:gym_member/core/theme/app_colors.dart';
 import 'package:gym_member/core/theme/app_typography.dart';
+import 'package:gym_member/features/history/presentation/providers/history_provider.dart';
 import 'package:gym_member/features/qr_access/presentation/providers/qr_access_provider.dart';
 import 'package:gym_member/features/qr_access/presentation/widgets/check_in_success_sheet.dart';
 import 'package:gym_member/services/brightness_service.dart';
@@ -140,7 +141,11 @@ class QrAccessScreen extends HookConsumerWidget {
                 isExpired: isExpired,
                 accessMethod: qrState.accessMethod,
                 onRegenerate: notifier.regenerateCode,
-                onSimulate: () => _handleSimulateCheckIn(context, qrState),
+                onSimulate: () => _handleSimulateCheckIn(
+                  context,
+                  ref,
+                  qrState,
+                ),
               ),
             ],
           ),
@@ -151,6 +156,7 @@ class QrAccessScreen extends HookConsumerWidget {
 
   Future<void> _handleSimulateCheckIn(
     BuildContext context,
+    WidgetRef ref,
     QrAccessState qrState,
   ) async {
     HapticFeedback.mediumImpact();
@@ -158,6 +164,14 @@ class QrAccessScreen extends HookConsumerWidget {
     final hhMm =
         '${qrState.currentTime.hour.toString().padLeft(2, '0')}:'
         '${qrState.currentTime.minute.toString().padLeft(2, '0')}';
+
+    final checkInTitle = qrState.entryMode == QrEntryMode.fitness
+        ? 'Open Gym'
+        : 'Pilates Reformer';
+    ref.read(historyProvider.notifier).recordCheckIn(
+      title: checkInTitle,
+      time: hhMm,
+    );
 
     await showModalBottomSheet<void>(
       context: context,
