@@ -1,0 +1,319 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home (Fitness Mode) — Kinetik Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C8FF3D',
+        'on-primary': '#0D0E11',
+        'primary-container': '#263500',
+        'on-primary-container': '#D8FF7E',
+        'surface': '#0D0E11',
+        'surface-container-low': '#121418',
+        'surface-container': '#16181D',
+        'surface-container-high': '#1D2027',
+        'on-surface': '#F5F6F8',
+        'on-surface-variant': '#9499A6',
+        'outline': '#464A57',
+        'outline-variant': '#262932',
+        'qr-surface': '#FFFFFF',
+        'on-qr-surface': '#0D0E11',
+        'success': '#22C55E',
+        'on-success': '#002109',
+        'success-container': '#003915',
+        'on-success-container': '#6BFF8F',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#472A00',
+        'on-warning-container': '#FFB95F',
+        'error': '#EF4444',
+        'on-error': '#1C1C1C',
+        'error-container': '#68000A',
+        'on-error-container': '#FFB3AD',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] bg-surface text-on-surface flex flex-col max-w-[430px] mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Greeting Header -->
+    <header class="sticky top-0 z-20 bg-surface/95 border-b border-outline-variant px-page-margin py-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAFUm60hRSx_Vw2ekQ_-NfpYiYWlA62mYlOO1wL7HXmdKmKJRq4LGRyBrRUPiaPEaqftooVcGklkn-1PQ69cetFw5NCeHfzQtDzd07ZQsKNkuociNp7rP9HQ7nlq5a4F6bYjZbe2vOu0x9ujYLp_x1ktCZFRZ9ADgpNQtOBb3eaOVpIxObkMHJj9kthCsfDbKWZe0reugwW8f5bpee233Kuk-ZW-cNiTatEoyXwCXNUfPirqBI" alt="Raka" class="w-11 h-11 rounded-full object-cover border border-outline-variant">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Hi, Raka</h1>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Kinetik Senopati</span>
+        </div>
+      </div>
+
+      <!-- COMPONENT: badge-success -->
+      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container">
+        <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Active</span>
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Two-Mode Gym Switcher: Class vs Fitness (Open Gym) -->
+      <section aria-label="Gym access mode" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-xs grid grid-cols-2 gap-gutter-xs">
+        <button type="button" data-mode-tab="class" aria-pressed="false" class="min-h-[40px] rounded-md text-on-surface-variant hover:text-on-surface font-label flex items-center justify-center gap-gutter-xs transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">self_improvement</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Class</span>
+        </button>
+        <button type="button" data-mode-tab="fitness" aria-pressed="true" class="min-h-[40px] rounded-md bg-primary text-on-primary font-label flex items-center justify-center gap-gutter-xs transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fitness_center</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Fitness</span>
+        </button>
+      </section>
+
+      <!-- CLASS MODE PANEL -->
+      <div id="panel-class" class="hidden flex-col gap-gutter-xl">
+        <!-- Active Membership Card -->
+        <section aria-labelledby="membership-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 id="membership-heading" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase tracking-wider">Class Pack</h2>
+          </div>
+
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">10-Class Studio Pack</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Valid until Dec 28, 2026</p>
+              </div>
+              <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">confirmation_number</span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">6 <span class="font-body text-body-md text-on-surface-variant font-normal">of 10 sessions left</span></p>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">60%</span>
+              </div>
+
+              <!-- Progress bar -->
+              <div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden" role="progressbar" aria-valuenow="6" aria-valuemin="0" aria-valuemax="10" aria-label="6 of 10 sessions remaining">
+                <div class="h-full w-3/5 rounded-full bg-primary"></div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Today's Class Card -->
+        <section aria-labelledby="today-class-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 id="today-class-heading" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase tracking-wider">Today&#39;s Class</h2>
+            <a href="../schedule/Schedule.html" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:underline">View Schedule</a>
+          </div>
+
+          <!-- COMPONENT: card-interactive -->
+          <a href="../qr-check-in/QRCheckIn.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-high">
+            <div class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">Pilates Reformer • 18:00 WIB</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Coach Nadia • Studio B</p>
+              </div>
+
+              <!-- COMPONENT: badge-status -->
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container border border-outline-variant shrink-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Booked</span>
+              </span>
+            </div>
+
+            <div class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm text-on-surface-variant">
+                <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">qr_code_2</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Use center QR Access to enter studio</span>
+              </div>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </div>
+          </a>
+        </section>
+      </div>
+
+      <!-- FITNESS (OPEN GYM) MODE PANEL -->
+      <div id="panel-fitness" class="flex flex-col gap-gutter-xl">
+        <section aria-labelledby="fitness-pass-heading" class="flex flex-col gap-gutter-md">
+          <h2 id="fitness-pass-heading" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase tracking-wider">Open Gym Access</h2>
+
+          <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">All-Access Fitness</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Valid until Dec 28, 2026</p>
+              </div>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Unlimited</span>
+              </span>
+            </header>
+
+            <div class="pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Senopati Floor • 24/60 active</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">06:00–22:00</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Explore & Equipment Quick Links -->
+        <section aria-label="Training resources" class="grid grid-cols-2 gap-gutter-md">
+          <a href="../fitness/Fitness.html" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">explore</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Explore Exercises</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Form &amp; muscle guides</span>
+          </a>
+          <a href="../fitness-equipment/FitnessEquipment.html" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">precision_manufacturing</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Equipment Catalog</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Racks, cables &amp; cardio</span>
+          </a>
+        </section>
+      </div>
+
+    </main>
+
+    <!-- Universal Bottom Navigation with Center QR Access -->
+    <!-- COMPONENT: tabs-with-icon -->
+    <nav data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" aria-label="Primary navigation" class="sticky bottom-0 z-30 bg-surface-container-low border-t border-outline-variant px-gutter-sm py-gutter-sm">
+      <div role="tablist" class="grid grid-cols-5 items-center gap-gutter-xs">
+        <a href="../home/Home.html" role="tab" aria-selected="true" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] rounded-md text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+        </a>
+        <a href="../schedule/Schedule.html" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] rounded-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">calendar_today</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Classes</span>
+        </a>
+        <a href="../qr-check-in/QRCheckIn.html" aria-label="QR Access" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] rounded-lg bg-primary text-on-primary transition-colors duration-state-change hover:bg-on-primary-container">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">qr_code_2</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">QR</span>
+        </a>
+        <a href="../fitness/Fitness.html" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] rounded-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">fitness_center</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Fitness</span>
+        </a>
+        <a href="../history/History.html" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] rounded-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">history</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">History</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var modeBtns = document.querySelectorAll('[data-mode-tab]');
+      var panelClass = document.getElementById('panel-class');
+      var panelFitness = document.getElementById('panel-fitness');
+      var fitnessNavBtn = document.querySelector('[data-mode-nav="fitness"]');
+
+      function setMode(mode) {
+        modeBtns.forEach(function (btn) {
+          var active = btn.getAttribute('data-mode-tab') === mode;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.className = active
+            ? 'min-h-[40px] rounded-md bg-primary text-on-primary font-label flex items-center justify-center gap-gutter-xs transition-colors duration-state-change'
+            : 'min-h-[40px] rounded-md text-on-surface-variant hover:text-on-surface font-label flex items-center justify-center gap-gutter-xs transition-colors duration-state-change';
+        });
+        if (mode === 'fitness') {
+          panelClass.classList.add('hidden');
+          panelClass.classList.remove('flex');
+          panelFitness.classList.remove('hidden');
+          panelFitness.classList.add('flex');
+        } else {
+          panelFitness.classList.add('hidden');
+          panelFitness.classList.remove('flex');
+          panelClass.classList.remove('hidden');
+          panelClass.classList.add('flex');
+        }
+      }
+
+      modeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setMode(btn.getAttribute('data-mode-tab'));
+        });
+      });
+
+      if (fitnessNavBtn) {
+        fitnessNavBtn.addEventListener('click', function () {
+          setMode('fitness');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

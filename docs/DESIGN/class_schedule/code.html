@@ -1,0 +1,333 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class Schedule — Kinetik Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C8FF3D',
+        'on-primary': '#0D0E11',
+        'primary-container': '#263500',
+        'on-primary-container': '#D8FF7E',
+        'surface': '#0D0E11',
+        'surface-container-low': '#121418',
+        'surface-container': '#16181D',
+        'surface-container-high': '#1D2027',
+        'on-surface': '#F5F6F8',
+        'on-surface-variant': '#9499A6',
+        'outline': '#464A57',
+        'outline-variant': '#262932',
+        'qr-surface': '#FFFFFF',
+        'on-qr-surface': '#0D0E11',
+        'success': '#22C55E',
+        'on-success': '#002109',
+        'success-container': '#003915',
+        'on-success-container': '#6BFF8F',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#472A00',
+        'on-warning-container': '#FFB95F',
+        'error': '#EF4444',
+        'on-error': '#1C1C1C',
+        'error-container': '#68000A',
+        'on-error-container': '#FFB3AD',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] bg-surface text-on-surface flex flex-col max-w-[430px] mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-20 bg-surface/95 border-b border-outline-variant px-page-margin py-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Class Schedule</h1>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">November 2026 • Senopati</p>
+      </div>
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">6 left</span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Horizontal 7-Day Date Strip -->
+      <section aria-label="Select date">
+        <div class="grid grid-cols-7 gap-gutter-xs">
+          <button type="button" data-date-btn aria-pressed="true" class="flex flex-col items-center justify-center py-gutter-sm rounded-md bg-primary text-on-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Mon</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">30</span>
+          </button>
+          <button type="button" data-date-btn aria-pressed="false" class="flex flex-col items-center justify-center py-gutter-sm rounded-md bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Tue</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">01</span>
+          </button>
+          <button type="button" data-date-btn aria-pressed="false" class="flex flex-col items-center justify-center py-gutter-sm rounded-md bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Wed</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">02</span>
+          </button>
+          <button type="button" data-date-btn aria-pressed="false" class="flex flex-col items-center justify-center py-gutter-sm rounded-md bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Thu</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">03</span>
+          </button>
+          <button type="button" data-date-btn aria-pressed="false" class="flex flex-col items-center justify-center py-gutter-sm rounded-md bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Fri</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">04</span>
+          </button>
+          <button type="button" data-date-btn aria-pressed="false" class="flex flex-col items-center justify-center py-gutter-sm rounded-md bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Sat</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">05</span>
+          </button>
+          <button type="button" data-date-btn aria-pressed="false" class="flex flex-col items-center justify-center py-gutter-sm rounded-md bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Sun</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">06</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Category Filter Pills -->
+      <section aria-label="Filter by discipline" class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs">
+        <!-- COMPONENT: chip-filter-selected -->
+        <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" data-filter="all" aria-pressed="true" type="button" class="inline-flex items-center justify-center shrink-0 min-h-[36px] px-gutter-lg py-gutter-xs rounded-full bg-primary text-on-primary transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md">All</span>
+        </button>
+
+        <!-- COMPONENT: chip-filter -->
+        <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-filter="pilates" aria-pressed="false" type="button" class="inline-flex items-center justify-center shrink-0 min-h-[36px] px-gutter-lg py-gutter-xs rounded-full bg-surface-container border border-outline-variant text-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-on-surface">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Pilates</span>
+        </button>
+
+        <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-filter="yoga" aria-pressed="false" type="button" class="inline-flex items-center justify-center shrink-0 min-h-[36px] px-gutter-lg py-gutter-xs rounded-full bg-surface-container border border-outline-variant text-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-on-surface">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Yoga</span>
+        </button>
+
+        <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-filter="strength" aria-pressed="false" type="button" class="inline-flex items-center justify-center shrink-0 min-h-[36px] px-gutter-lg py-gutter-xs rounded-full bg-surface-container border border-outline-variant text-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-on-surface">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Strength</span>
+        </button>
+
+        <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-filter="martial-arts" aria-pressed="false" type="button" class="inline-flex items-center justify-center shrink-0 min-h-[36px] px-gutter-lg py-gutter-xs rounded-full bg-surface-container border border-outline-variant text-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-on-surface">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Martial Arts</span>
+        </button>
+      </section>
+
+      <!-- Daily Classes List -->
+      <section aria-label="Available classes" class="flex flex-col gap-gutter-sm">
+
+        <!-- Class 1: Booked -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="pilates" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">18:00 WIB • 50 min</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Pilates Reformer</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Coach Nadia • Studio B</p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-warning shrink-0">2 spots left</span>
+          </header>
+          <footer class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Mat &amp; Reformer</span>
+            <button type="button" class="min-h-[40px] px-gutter-lg py-gutter-xs rounded-md bg-primary-container text-on-primary-container border border-outline-variant font-label">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Booked</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Class 2: 2 spots left (Amber) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="yoga" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">19:15 WIB • 60 min</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Vinyasa Flow Yoga</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Coach Maya • Sanctuary A</p>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container shrink-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">2 spots left</span>
+            </span>
+          </header>
+          <footer class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">All levels</span>
+            <button type="button" data-book-btn class="min-h-[40px] px-gutter-xl py-gutter-xs rounded-md bg-primary text-on-primary font-label transition-colors duration-state-change hover:bg-on-primary-container">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Book</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Class 3: 7 spots left -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="strength" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">20:00 WIB • 45 min</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Metabolic Strength</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Coach Bima • Turf Lab</p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant shrink-0">7 spots left</span>
+          </header>
+          <footer class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Kettlebell &amp; Sled</span>
+            <button type="button" data-book-btn class="min-h-[40px] px-gutter-xl py-gutter-xs rounded-md bg-primary text-on-primary font-label transition-colors duration-state-change hover:bg-on-primary-container">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Book</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Class 4: Full (Disabled) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="martial-arts" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">20:30 WIB • 60 min</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Muay Thai Conditioning</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Coach Reza • Combat Studio</p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant shrink-0">Full</span>
+          </header>
+          <footer class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Wraps required</span>
+            <button type="button" disabled class="min-h-[40px] px-gutter-xl py-gutter-xs rounded-md bg-surface-container-high border border-outline-variant text-on-surface-variant cursor-not-allowed font-label">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Full</span>
+            </button>
+          </footer>
+        </article>
+
+      </section>
+
+    </main>
+
+    <!-- Universal Bottom Navigation with Center QR Access -->
+    <!-- COMPONENT: tabs-with-icon -->
+    <nav data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" aria-label="Primary navigation" class="sticky bottom-0 z-30 bg-surface-container-low border-t border-outline-variant px-gutter-sm py-gutter-sm">
+      <div role="tablist" class="grid grid-cols-5 items-center gap-gutter-xs">
+        <a href="../home/Home.html" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] rounded-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+        </a>
+        <a href="../schedule/Schedule.html" role="tab" aria-selected="true" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] rounded-md text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">calendar_today</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Classes</span>
+        </a>
+        <a href="../qr-check-in/QRCheckIn.html" aria-label="QR Access" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] rounded-lg bg-primary text-on-primary transition-colors duration-state-change hover:bg-on-primary-container">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">qr_code_2</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">QR</span>
+        </a>
+        <a href="../fitness/Fitness.html" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] rounded-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">fitness_center</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Fitness</span>
+        </a>
+        <a href="../history/History.html" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] rounded-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">history</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">History</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var filterBtns = document.querySelectorAll('[data-filter]');
+      var cards = document.querySelectorAll('[data-category]');
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active
+              ? 'inline-flex items-center justify-center shrink-0 min-h-[36px] px-gutter-lg py-gutter-xs rounded-full bg-primary text-on-primary transition-colors duration-state-change ease-state-change'
+              : 'inline-flex items-center justify-center shrink-0 min-h-[36px] px-gutter-lg py-gutter-xs rounded-full bg-surface-container border border-outline-variant text-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-on-surface';
+          });
+          cards.forEach(function (card) {
+            if (target === 'all' || card.getAttribute('data-category') === target) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      document.querySelectorAll('[data-book-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var label = btn.querySelector('span');
+          if (label.textContent === 'Book') {
+            label.textContent = 'Booked';
+            btn.className = 'min-h-[40px] px-gutter-lg py-gutter-xs rounded-md bg-primary-container text-on-primary-container border border-outline-variant font-label';
+          } else {
+            label.textContent = 'Book';
+            btn.className = 'min-h-[40px] px-gutter-xl py-gutter-xs rounded-md bg-primary text-on-primary font-label transition-colors duration-state-change hover:bg-on-primary-container';
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

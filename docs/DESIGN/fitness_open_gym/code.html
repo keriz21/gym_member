@@ -1,0 +1,329 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fitness (Open Gym) — Kinetik Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C8FF3D',
+        'on-primary': '#0D0E11',
+        'primary-container': '#263500',
+        'on-primary-container': '#D8FF7E',
+        'surface': '#0D0E11',
+        'surface-container-low': '#121418',
+        'surface-container': '#16181D',
+        'surface-container-high': '#1D2027',
+        'on-surface': '#F5F6F8',
+        'on-surface-variant': '#9499A6',
+        'outline': '#464A57',
+        'outline-variant': '#262932',
+        'qr-surface': '#FFFFFF',
+        'on-qr-surface': '#0D0E11',
+        'success': '#22C55E',
+        'on-success': '#002109',
+        'success-container': '#003915',
+        'on-success-container': '#6BFF8F',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#472A00',
+        'on-warning-container': '#FFB95F',
+        'error': '#EF4444',
+        'on-error': '#1C1C1C',
+        'error-container': '#68000A',
+        'on-error-container': '#FFB3AD',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] bg-surface text-on-surface flex flex-col max-w-[430px] mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-20 bg-surface/95 border-b border-outline-variant px-page-margin py-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Open Gym</h1>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Senopati Floor • Free Entry</p>
+      </div>
+      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container">
+        <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Open Now</span>
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Compact Live Floor Status Strip -->
+      <section aria-label="Live floor status" class="bg-surface-container border border-outline-variant rounded-lg px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">groups</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">24 / 60 active</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Moderate • 06:00–22:00 WIB</p>
+          </div>
+        </div>
+        <a href="../qr-check-in/QRCheckIn.html" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:underline shrink-0">Tap QR</a>
+      </section>
+
+      <!-- Fitness Hub Sub-Tabs: Explore | Equipment -->
+      <section aria-label="Fitness sections" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-xs grid grid-cols-2 gap-gutter-xs">
+        <button type="button" data-fitness-tab="explore" aria-pressed="true" class="min-h-10 rounded-md bg-primary text-on-primary font-label text-label-md flex items-center justify-center transition-colors duration-state-change">
+          Explore
+        </button>
+        <button type="button" data-fitness-tab="equipment" aria-pressed="false" class="min-h-10 rounded-md text-on-surface-variant hover:text-on-surface font-label text-label-md flex items-center justify-center transition-colors duration-state-change">
+          Equipment
+        </button>
+      </section>
+
+      <!-- PANEL 1: EXPLORE EXERCISES -->
+      <div id="tab-explore" class="flex flex-col gap-gutter-lg">
+        <section aria-label="Muscle group filter" class="flex items-center gap-gutter-xs overflow-x-auto pb-gutter-xs">
+          <button type="button" data-muscle-filter="all" class="min-h-9 px-gutter-md rounded-full bg-primary text-on-primary font-label text-label-sm shrink-0">All</button>
+          <button type="button" data-muscle-filter="chest" class="min-h-9 px-gutter-md rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-sm shrink-0">Chest</button>
+          <button type="button" data-muscle-filter="back" class="min-h-9 px-gutter-md rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-sm shrink-0">Back</button>
+          <button type="button" data-muscle-filter="legs" class="min-h-9 px-gutter-md rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-sm shrink-0">Legs</button>
+          <button type="button" data-muscle-filter="shoulders" class="min-h-9 px-gutter-md rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-sm shrink-0">Shoulders</button>
+        </section>
+
+        <section aria-label="Exercise library" class="flex flex-col gap-gutter-sm" id="explore-list">
+          <article data-muscle="chest" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Incline Dumbbell Press</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Upper Chest • Free Weights</p>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm shrink-0">Compound</span>
+          </article>
+
+          <article data-muscle="chest" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Pec Deck Fly</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Chest • Machine</p>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm shrink-0">Isolation</span>
+          </article>
+
+          <article data-muscle="back" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Chest-Supported Row</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Mid Back • Plate-Loaded</p>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm shrink-0">Compound</span>
+          </article>
+
+          <article data-muscle="legs" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Bulgarian Split Squat</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Quads &amp; Glutes • Dumbbell</p>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm shrink-0">Unilateral</span>
+          </article>
+
+          <article data-muscle="shoulders" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Rear Delt Face Pull</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Rear Delts • Rope Cable</p>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm shrink-0">Isolation</span>
+          </article>
+        </section>
+      </div>
+
+      <!-- PANEL 3: EQUIPMENT CATALOG -->
+      <div id="tab-equipment" class="hidden flex-col gap-gutter-sm">
+        <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Eleiko Half Racks (×6)</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Free Weights Zone • Olympic plates</p>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">3 free</span>
+        </article>
+
+        <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Technogym Dual Pulley</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Cable Zone • 4 stations</p>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">Available</span>
+        </article>
+
+        <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Dumbbells (2kg – 45kg)</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Free Weights Zone • 5 adjustable benches</p>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">Available</span>
+        </article>
+
+        <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Concept2 RowErg &amp; SkiErg</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Cardio &amp; Conditioning • 8 units</p>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm shrink-0">4 free</span>
+        </article>
+
+        <article class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">25m Functional Turf &amp; Sleds</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Turf Zone • Kettlebells &amp; plyo boxes</p>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">Open</span>
+        </article>
+      </div>
+
+    </main>
+
+    <!-- Universal Bottom Navigation with Center QR Access -->
+    <!-- COMPONENT: tabs-with-icon -->
+    <nav data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" aria-label="Primary navigation" class="sticky bottom-0 z-30 bg-surface-container-low border-t border-outline-variant px-gutter-sm py-gutter-sm">
+      <div role="tablist" class="grid grid-cols-5 items-center gap-gutter-xs">
+        <a href="../home/Home.html" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] rounded-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+        </a>
+        <a href="../schedule/Schedule.html" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] rounded-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">calendar_today</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Classes</span>
+        </a>
+        <a href="../qr-check-in/QRCheckIn.html" aria-label="QR Access" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] rounded-lg bg-primary text-on-primary transition-colors duration-state-change hover:bg-on-primary-container">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">qr_code_2</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">QR</span>
+        </a>
+        <a href="../fitness/Fitness.html" role="tab" aria-selected="true" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] rounded-md text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">fitness_center</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Fitness</span>
+        </a>
+        <a href="../history/History.html" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] rounded-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">history</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">History</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var tabBtns = document.querySelectorAll('[data-fitness-tab]');
+      var panels = {
+        explore: document.getElementById('tab-explore'),
+        equipment: document.getElementById('tab-equipment')
+      };
+
+      function setFitnessTab(tab) {
+        tabBtns.forEach(function (btn) {
+          var active = btn.getAttribute('data-fitness-tab') === tab;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.className = active
+            ? 'min-h-10 rounded-md bg-primary text-on-primary font-label text-label-md flex items-center justify-center transition-colors duration-state-change'
+            : 'min-h-10 rounded-md text-on-surface-variant hover:text-on-surface font-label text-label-md flex items-center justify-center transition-colors duration-state-change';
+        });
+        Object.keys(panels).forEach(function (key) {
+          if (key === tab) {
+            panels[key].classList.remove('hidden');
+            panels[key].classList.add('flex');
+          } else {
+            panels[key].classList.add('hidden');
+            panels[key].classList.remove('flex');
+          }
+        });
+      }
+
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setFitnessTab(btn.getAttribute('data-fitness-tab'));
+        });
+      });
+
+      document.querySelectorAll('[data-muscle-filter]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-muscle-filter');
+          document.querySelectorAll('[data-muscle-filter]').forEach(function (b) {
+            var active = b === btn;
+            b.className = active
+              ? 'min-h-9 px-gutter-md rounded-full bg-primary text-on-primary font-label text-label-sm shrink-0'
+              : 'min-h-9 px-gutter-md rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-sm shrink-0';
+          });
+          document.querySelectorAll('#explore-list [data-muscle]').forEach(function (card) {
+            card.style.display = (filter === 'all' || card.getAttribute('data-muscle') === filter) ? 'flex' : 'none';
+          });
+        });
+      });
+
+      if (window.location.hash === '#equipment') {
+        setFitnessTab('equipment');
+      }
+    })();
+  </script>
+
+</body></html>

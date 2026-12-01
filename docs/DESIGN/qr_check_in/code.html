@@ -1,0 +1,336 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Check-In — Kinetik Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C8FF3D',
+        'on-primary': '#0D0E11',
+        'primary-container': '#263500',
+        'on-primary-container': '#D8FF7E',
+        'surface': '#0D0E11',
+        'surface-container-low': '#121418',
+        'surface-container': '#16181D',
+        'surface-container-high': '#1D2027',
+        'on-surface': '#F5F6F8',
+        'on-surface-variant': '#9499A6',
+        'outline': '#464A57',
+        'outline-variant': '#262932',
+        'qr-surface': '#FFFFFF',
+        'on-qr-surface': '#0D0E11',
+        'success': '#22C55E',
+        'on-success': '#002109',
+        'success-container': '#003915',
+        'on-success-container': '#6BFF8F',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#472A00',
+        'on-warning-container': '#FFB95F',
+        'error': '#EF4444',
+        'on-error': '#1C1C1C',
+        'error-container': '#68000A',
+        'on-error-container': '#FFB3AD',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(200%); }
+    }
+    .shimmer-bar {
+      animation: shimmerSweep 2.4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] bg-surface text-on-surface flex flex-col justify-between max-w-[430px] mx-auto px-page-margin py-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Bar -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <!-- COMPONENT: button-icon -->
+      <a href="../home/Home.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Close Member Check-In" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container border border-outline-variant text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-container-high">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </a>
+
+      <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">QR &amp; NFC Access</h1>
+
+      <div class="w-11 h-11" aria-hidden="true"></div>
+    </header>
+
+    <!-- Main Anti-Screenshot QR & NFC Centerpiece -->
+    <main class="flex-1 flex flex-col items-center justify-center gap-gutter-md py-gutter-md">
+
+      <!-- Two-Mode Entry Switcher: Fitness (Open Gym) vs Class -->
+      <div class="w-full max-w-[300px] bg-surface-container border border-outline-variant rounded-lg p-gutter-xs grid grid-cols-2 gap-gutter-xs">
+        <button type="button" data-qr-mode="fitness" aria-pressed="true" class="min-h-[36px] rounded-md bg-primary text-on-primary font-label flex items-center justify-center gap-gutter-xs transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">fitness_center</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Fitness</span>
+        </button>
+        <button type="button" data-qr-mode="class" aria-pressed="false" class="min-h-[36px] rounded-md text-on-surface-variant hover:text-on-surface font-label flex items-center justify-center gap-gutter-xs transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">self_improvement</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Class</span>
+        </button>
+      </div>
+
+      <!-- Access Method Toggle: QR Code vs NFC Tap -->
+      <div class="w-full max-w-[300px] grid grid-cols-2 gap-gutter-sm">
+        <button type="button" data-access-method="qr" aria-pressed="true" class="min-h-[36px] rounded-full bg-surface-container-high border border-primary text-primary font-label flex items-center justify-center gap-gutter-xs transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">qr_code_2</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">QR Code</span>
+        </button>
+        <button type="button" data-access-method="nfc" aria-pressed="false" class="min-h-[36px] rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label flex items-center justify-center gap-gutter-xs transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">contactless</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">NFC Tap</span>
+        </button>
+      </div>
+
+      <!-- QR PANEL -->
+      <div id="panel-qr" class="w-full flex flex-col items-center gap-gutter-md">
+        <!-- Live Anti-Screenshot Bar -->
+        <div class="w-full bg-surface-container border border-outline-variant rounded-full px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md relative overflow-hidden">
+          <div class="flex items-center gap-gutter-sm relative z-10">
+            <span class="relative flex h-2.5 w-2.5" aria-hidden="true">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-success"></span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-success tracking-wider uppercase">LIVE</span>
+          </div>
+
+          <span id="live-clock" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums relative z-10">17:58:42</span>
+
+          <!-- Subtle Shimmer Pill -->
+          <span class="relative z-10 px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant overflow-hidden">
+            <span class="shimmer-bar absolute inset-y-0 left-0 w-1/2 bg-primary/10 pointer-events-none"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface relative">Dynamic</span>
+          </span>
+        </div>
+
+        <!-- Pure White QR Card with Generous Quiet-Zone Padding -->
+        <div class="w-full max-w-[280px] bg-qr-surface text-on-qr-surface rounded-xl p-gutter-xl flex flex-col items-center justify-center border border-outline-variant">
+          <svg viewBox="0 0 21 21" class="w-full aspect-square text-on-qr-surface" role="img" aria-label="Dynamic Gym Entry QR Code">
+            <!-- Top-Left Finder Pattern -->
+            <path fill="currentColor" d="M0,0 h7 v7 h-7 z M1,1 v5 h5 v-5 z M2,2 h3 v3 h-3 z"></path>
+            <!-- Top-Right Finder Pattern -->
+            <path fill="currentColor" d="M14,0 h7 v7 h-7 z M15,1 v5 h5 v-5 z M16,2 h3 v3 h-3 z"></path>
+            <!-- Bottom-Left Finder Pattern -->
+            <path fill="currentColor" d="M0,14 h7 v7 h-7 z M1,15 v5 h5 v-5 z M2,16 h3 v3 h-3 z"></path>
+            <!-- Timing & Data Modules -->
+            <path fill="currentColor" d="
+              M8,0 h1 v1 h-1 z M10,0 h2 v1 h-2 z
+              M9,1 h1 v2 h-1 z M12,1 h1 v1 h-1 z
+              M8,2 h1 v2 h-1 z M11,2 h2 v1 h-2 z
+              M9,4 h2 v1 h-2 z M12,4 h1 v2 h-1 z
+              M8,6 h1 v1 h-1 z M10,6 h1 v1 h-1 z M12,6 h1 v1 h-1 z
+              M1,8 h2 v1 h-2 z M4,8 h2 v1 h-2 z M7,8 h3 v1 h-3 z M11,8 h2 v1 h-2 z M14,8 h2 v1 h-2 z M18,8 h2 v1 h-2 z
+              M0,9 h1 v2 h-1 z M3,9 h1 v1 h-1 z M6,9 h1 v2 h-1 z M9,9 h2 v2 h-2 z M13,9 h2 v1 h-2 z M17,9 h1 v2 h-1 z M20,9 h1 v1 h-1 z
+              M2,10 h2 v1 h-2 z M5,10 h1 v2 h-1 z M8,10 h1 v1 h-1 z M12,10 h1 v2 h-1 z M15,10 h2 v1 h-2 z M19,10 h2 v1 h-2 z
+              M0,11 h2 v1 h-2 z M4,11 h1 v1 h-1 z M7,11 h2 v1 h-2 z M10,11 h2 v1 h-2 z M14,11 h1 v2 h-1 z M16,11 h2 v1 h-2 z M20,11 h1 v2 h-1 z
+              M1,12 h1 v1 h-1 z M3,12 h2 v1 h-2 z M6,12 h1 v1 h-1 z M9,12 h1 v2 h-1 z M11,12 h1 v1 h-1 z M13,12 h1 v1 h-1 z M17,12 h2 v1 h-2 z
+              M8,14 h2 v1 h-2 z M11,14 h3 v1 h-3 z M15,14 h2 v1 h-2 z M19,14 h2 v1 h-2 z
+              M8,15 h1 v2 h-1 z M10,15 h2 v2 h-2 z M13,15 h2 v1 h-2 z M17,15 h2 v2 h-2 z
+              M9,17 h1 v1 h-1 z M12,17 h3 v1 h-3 z M16,17 h1 v2 h-1 z M19,17 h2 v1 h-2 z
+              M8,18 h2 v2 h-2 z M11,18 h1 v1 h-1 z M14,18 h2 v1 h-2 z M18,18 h1 v2 h-1 z
+              M9,20 h2 v1 h-2 z M12,20 h2 v1 h-2 z M15,20 h2 v1 h-2 z M19,20 h2 v1 h-2 z
+            "></path>
+          </svg>
+        </div>
+
+        <!-- Countdown Indicator -->
+        <div class="w-full max-w-[280px] flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Code refreshes in</span>
+            <span id="countdown-timer" data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">02:47</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+            <div id="countdown-bar" class="h-full w-[92%] rounded-full bg-primary transition-all duration-state-change"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NFC TAP PANEL (Hidden by default) -->
+      <div id="panel-nfc" class="hidden w-full max-w-[280px] bg-surface-container border border-outline-variant rounded-xl p-gutter-xl flex-col items-center justify-center gap-gutter-lg text-center min-h-[340px]">
+        <div class="w-24 h-24 rounded-full bg-primary-container border border-primary/40 flex items-center justify-center">
+          <span class="material-symbols-outlined text-primary text-[48px]" aria-hidden="true">contactless</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Ready for NFC Tap</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Hold the top of your phone near the studio turnstile reader.</p>
+        </div>
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container">
+          <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">NFC Active</span>
+        </span>
+      </div>
+
+      <!-- Access Context Badge -->
+      <div data-component-id="badge-context" data-component-type="badge" data-component-variant="context" role="status" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-surface-container border border-outline-variant">
+        <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+        <span id="qr-context-label" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">Open Gym Entry • Free Access</span>
+      </div>
+
+    </main>
+
+    <!-- Bottom Demo Action -->
+    <footer class="pt-gutter-md flex flex-col items-center gap-gutter-sm">
+      <!-- COMPONENT: button-secondary -->
+      <a href="../check-in-success/CheckInSuccess.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded-md bg-surface-container border border-outline-variant text-on-surface-variant font-label transition-colors duration-state-change ease-state-change hover:text-on-surface hover:border-outline">
+        <span id="simulate-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">qr_code_scanner</span>
+        <span id="simulate-label" data-design-text-token="label-md" class="font-label text-label-md">Simulate Scan</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var clockEl = document.getElementById('live-clock');
+      var timerEl = document.getElementById('countdown-timer');
+      var barEl = document.getElementById('countdown-bar');
+      var contextLabel = document.getElementById('qr-context-label');
+      var modeBtns = document.querySelectorAll('[data-qr-mode]');
+      var methodBtns = document.querySelectorAll('[data-access-method]');
+      var panelQr = document.getElementById('panel-qr');
+      var panelNfc = document.getElementById('panel-nfc');
+      var simIcon = document.getElementById('simulate-icon');
+      var simLabel = document.getElementById('simulate-label');
+      var secondsClock = 17 * 3600 + 58 * 60 + 42;
+      var remaining = 167;
+
+      function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+      modeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var mode = btn.getAttribute('data-qr-mode');
+          modeBtns.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active
+              ? 'min-h-[36px] rounded-md bg-primary text-on-primary font-label flex items-center justify-center gap-gutter-xs transition-colors duration-state-change'
+              : 'min-h-[36px] rounded-md text-on-surface-variant hover:text-on-surface font-label flex items-center justify-center gap-gutter-xs transition-colors duration-state-change';
+          });
+          if (contextLabel) {
+            contextLabel.textContent = mode === 'fitness'
+              ? 'Open Gym Entry • Free Access'
+              : 'Pilates Reformer • 18:00 WIB';
+          }
+        });
+      });
+
+      methodBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var method = btn.getAttribute('data-access-method');
+          methodBtns.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active
+              ? 'min-h-[36px] rounded-full bg-surface-container-high border border-primary text-primary font-label flex items-center justify-center gap-gutter-xs transition-colors duration-state-change'
+              : 'min-h-[36px] rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label flex items-center justify-center gap-gutter-xs transition-colors duration-state-change';
+          });
+          if (method === 'nfc') {
+            panelQr.classList.add('hidden');
+            panelNfc.classList.remove('hidden');
+            panelNfc.classList.add('flex');
+            if (simIcon) simIcon.textContent = 'contactless';
+            if (simLabel) simLabel.textContent = 'Simulate NFC Tap';
+          } else {
+            panelNfc.classList.add('hidden');
+            panelNfc.classList.remove('flex');
+            panelQr.classList.remove('hidden');
+            if (simIcon) simIcon.textContent = 'qr_code_scanner';
+            if (simLabel) simLabel.textContent = 'Simulate Scan';
+          }
+        });
+      });
+
+      setInterval(function () {
+        secondsClock = (secondsClock + 1) % 86400;
+        var h = Math.floor(secondsClock / 3600);
+        var m = Math.floor((secondsClock % 3600) / 60);
+        var s = secondsClock % 60;
+        if (clockEl) clockEl.textContent = pad(h) + ':' + pad(m) + ':' + pad(s);
+
+        if (remaining > 0) {
+          remaining -= 1;
+          var rm = Math.floor(remaining / 60);
+          var rs = remaining % 60;
+          if (timerEl) timerEl.textContent = pad(rm) + ':' + pad(rs);
+          if (barEl) barEl.style.width = Math.max(0, (remaining / 180) * 100).toFixed(1) + '%';
+        }
+      }, 1000);
+    })();
+  </script>
+
+
+</body></html>
