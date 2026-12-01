@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gym_member/core/constants/app_constants.dart';
-import 'package:gym_member/core/theme/app_colors.dart';
+import 'package:gym_member/core/extensions/theme_extensions.dart';
 import 'package:gym_member/core/theme/app_typography.dart';
 import 'package:gym_member/features/classes/presentation/providers/classes_provider.dart';
 import 'package:gym_member/features/fitness/domain/fitness_models.dart';
@@ -111,7 +111,7 @@ class _TopGreetingHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
+    final colors = context.colors;
 
     return Container(
       decoration: BoxDecoration(
@@ -173,11 +173,11 @@ class _TopGreetingHeader extends StatelessWidget {
                   ],
                 ),
               ),
-              const _StatusBadge(
+              _StatusBadge(
                 label: 'Active',
-                dotColor: AppColors.success,
-                backgroundColor: AppColors.successContainer,
-                textColor: AppColors.onSuccessContainer,
+                dotColor: context.successColor,
+                backgroundColor: context.successContainerColor,
+                textColor: context.onSuccessContainerColor,
               ),
             ],
           ),
@@ -198,12 +198,14 @@ class _GymModeSwitcher extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Container(
       padding: const EdgeInsets.all(AppConstants.gutterXs),
       decoration: BoxDecoration(
-        color: AppColors.surfaceContainer,
+        color: colors.surfaceContainer,
         borderRadius: BorderRadius.circular(AppConstants.radiusLg),
-        border: Border.all(color: AppColors.outlineVariant),
+        border: Border.all(color: colors.outlineVariant),
       ),
       child: Row(
         children: [
@@ -245,9 +247,8 @@ class _ModeTabButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textColor = isSelected
-        ? AppColors.onPrimary
-        : AppColors.onSurfaceVariant;
+    final colors = context.colors;
+    final textColor = isSelected ? colors.onPrimary : colors.onSurfaceVariant;
 
     return GestureDetector(
       onTap: onTap,
@@ -256,7 +257,7 @@ class _ModeTabButton extends StatelessWidget {
         curve: Curves.easeOut,
         constraints: const BoxConstraints(minHeight: 40),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.primary : Colors.transparent,
+          color: isSelected ? colors.primary : Colors.transparent,
           borderRadius: BorderRadius.circular(AppConstants.radiusMd),
         ),
         child: Row(
@@ -289,6 +290,8 @@ class _ClassModePanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -310,7 +313,7 @@ class _ClassModePanel extends StatelessWidget {
               child: Text(
                 'View Schedule',
                 style: AppTypography.labelMd.copyWith(
-                  color: AppColors.primary,
+                  color: colors.primary,
                 ),
               ),
             ),
@@ -342,6 +345,7 @@ class _ClassPackCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
     final progress = totalSessions > 0
         ? remainingSessions / totalSessions
         : 0.0;
@@ -350,9 +354,9 @@ class _ClassPackCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(AppConstants.gutterXl),
       decoration: BoxDecoration(
-        color: AppColors.surfaceContainer,
+        color: colors.surfaceContainer,
         borderRadius: BorderRadius.circular(AppConstants.radiusLg),
-        border: Border.all(color: AppColors.outlineVariant),
+        border: Border.all(color: colors.outlineVariant),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -364,14 +368,24 @@ class _ClassPackCard extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(packName, style: AppTypography.titleLg),
+                  Text(
+                    packName,
+                    style: AppTypography.titleLg.copyWith(
+                      color: colors.onSurface,
+                    ),
+                  ),
                   const SizedBox(height: AppConstants.gutterXs),
-                  Text(validUntil, style: AppTypography.bodySm),
+                  Text(
+                    validUntil,
+                    style: AppTypography.bodySm.copyWith(
+                      color: colors.onSurfaceVariant,
+                    ),
+                  ),
                 ],
               ),
-              const Icon(
+              Icon(
                 Icons.confirmation_number_outlined,
-                color: AppColors.primary,
+                color: colors.primary,
                 size: 22,
               ),
             ],
@@ -387,18 +401,23 @@ class _ClassPackCard extends StatelessWidget {
                   children: [
                     TextSpan(
                       text: '$remainingSessions ',
-                      style: AppTypography.monoLg,
+                      style: AppTypography.monoLg.copyWith(
+                        color: colors.onSurface,
+                      ),
                     ),
                     TextSpan(
                       text: 'of $totalSessions sessions left',
                       style: AppTypography.bodyMd.copyWith(
-                        color: AppColors.onSurfaceVariant,
+                        color: colors.onSurfaceVariant,
                       ),
                     ),
                   ],
                 ),
               ),
-              Text('$percentage%', style: AppTypography.monoSm),
+              Text(
+                '$percentage%',
+                style: AppTypography.monoSm.copyWith(color: colors.primary),
+              ),
             ],
           ),
           const SizedBox(height: AppConstants.gutterSm),
@@ -407,10 +426,8 @@ class _ClassPackCard extends StatelessWidget {
             child: LinearProgressIndicator(
               value: progress,
               minHeight: 8,
-              backgroundColor: AppColors.surfaceContainerHigh,
-              valueColor: const AlwaysStoppedAnimation<Color>(
-                AppColors.primary,
-              ),
+              backgroundColor: colors.surfaceContainerHigh,
+              valueColor: AlwaysStoppedAnimation<Color>(colors.primary),
             ),
           ),
         ],
@@ -432,8 +449,10 @@ class _TodayClassCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Material(
-      color: AppColors.surfaceContainer,
+      color: colors.surfaceContainer,
       borderRadius: BorderRadius.circular(AppConstants.radiusLg),
       child: InkWell(
         onTap: onTap,
@@ -442,7 +461,7 @@ class _TodayClassCard extends StatelessWidget {
           padding: const EdgeInsets.all(AppConstants.gutterXl),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(AppConstants.radiusLg),
-            border: Border.all(color: AppColors.outlineVariant),
+            border: Border.all(color: colors.outlineVariant),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -458,6 +477,7 @@ class _TodayClassCard extends StatelessWidget {
                         Text(
                           title,
                           style: AppTypography.titleMd.copyWith(
+                            color: colors.onSurface,
                             fontFeatures: const [
                               FontFeature.tabularFigures(),
                             ],
@@ -467,7 +487,7 @@ class _TodayClassCard extends StatelessWidget {
                         Text(
                           subtitle,
                           style: AppTypography.bodyMd.copyWith(
-                            color: AppColors.onSurfaceVariant,
+                            color: colors.onSurfaceVariant,
                           ),
                         ),
                       ],
@@ -480,16 +500,16 @@ class _TodayClassCard extends StatelessWidget {
                       vertical: AppConstants.gutterXs,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.primaryContainer,
+                      color: colors.primaryContainer,
                       borderRadius: BorderRadius.circular(
                         AppConstants.radiusFull,
                       ),
-                      border: Border.all(color: AppColors.outlineVariant),
+                      border: Border.all(color: colors.outlineVariant),
                     ),
                     child: Text(
                       'Booked',
                       style: AppTypography.labelSm.copyWith(
-                        color: AppColors.onPrimaryContainer,
+                        color: colors.onPrimaryContainer,
                       ),
                     ),
                   ),
@@ -504,25 +524,27 @@ class _TodayClassCard extends StatelessWidget {
                   Expanded(
                     child: Row(
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.qr_code_2,
                           size: 18,
-                          color: AppColors.primary,
+                          color: colors.primary,
                         ),
                         const SizedBox(width: AppConstants.gutterSm),
                         Flexible(
                           child: Text(
                             'Use center QR Access to enter studio',
-                            style: AppTypography.bodySm,
+                            style: AppTypography.bodySm.copyWith(
+                              color: colors.onSurfaceVariant,
+                            ),
                           ),
                         ),
                       ],
                     ),
                   ),
-                  const Icon(
+                  Icon(
                     Icons.chevron_right,
                     size: 20,
-                    color: AppColors.onSurfaceVariant,
+                    color: colors.onSurfaceVariant,
                   ),
                 ],
               ),
@@ -599,12 +621,14 @@ class _OpenGymPassCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Container(
       padding: const EdgeInsets.all(AppConstants.gutterXl),
       decoration: BoxDecoration(
-        color: AppColors.surfaceContainer,
+        color: colors.surfaceContainer,
         borderRadius: BorderRadius.circular(AppConstants.radiusLg),
-        border: Border.all(color: AppColors.outlineVariant),
+        border: Border.all(color: colors.outlineVariant),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -616,15 +640,25 @@ class _OpenGymPassCard extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title, style: AppTypography.titleLg),
+                  Text(
+                    title,
+                    style: AppTypography.titleLg.copyWith(
+                      color: colors.onSurface,
+                    ),
+                  ),
                   const SizedBox(height: AppConstants.gutterXs),
-                  Text(validUntil, style: AppTypography.bodySm),
+                  Text(
+                    validUntil,
+                    style: AppTypography.bodySm.copyWith(
+                      color: colors.onSurfaceVariant,
+                    ),
+                  ),
                 ],
               ),
-              const _StatusBadge(
+              _StatusBadge(
                 label: 'Unlimited',
-                backgroundColor: AppColors.successContainer,
-                textColor: AppColors.onSuccessContainer,
+                backgroundColor: context.successContainerColor,
+                textColor: context.onSuccessContainerColor,
               ),
             ],
           ),
@@ -634,8 +668,14 @@ class _OpenGymPassCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(floorStatus, style: AppTypography.bodyMd),
-              Text(operatingHours, style: AppTypography.monoSm),
+              Text(
+                floorStatus,
+                style: AppTypography.bodyMd.copyWith(color: colors.onSurface),
+              ),
+              Text(
+                operatingHours,
+                style: AppTypography.monoSm.copyWith(color: colors.primary),
+              ),
             ],
           ),
         ],
@@ -659,8 +699,10 @@ class _QuickLinkCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Material(
-      color: AppColors.surfaceContainer,
+      color: colors.surfaceContainer,
       borderRadius: BorderRadius.circular(AppConstants.radiusLg),
       child: InkWell(
         onTap: onTap,
@@ -669,16 +711,24 @@ class _QuickLinkCard extends StatelessWidget {
           padding: const EdgeInsets.all(AppConstants.gutterLg),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(AppConstants.radiusLg),
-            border: Border.all(color: AppColors.outlineVariant),
+            border: Border.all(color: colors.outlineVariant),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(icon, size: 22, color: AppColors.primary),
+              Icon(icon, size: 22, color: colors.primary),
               const SizedBox(height: AppConstants.gutterSm),
-              Text(title, style: AppTypography.titleSm),
+              Text(
+                title,
+                style: AppTypography.titleSm.copyWith(color: colors.onSurface),
+              ),
               const SizedBox(height: AppConstants.gutterXs),
-              Text(subtitle, style: AppTypography.bodySm),
+              Text(
+                subtitle,
+                style: AppTypography.bodySm.copyWith(
+                  color: colors.onSurfaceVariant,
+                ),
+              ),
             ],
           ),
         ),
@@ -697,7 +747,7 @@ class _SectionLabel extends StatelessWidget {
     return Text(
       title,
       style: AppTypography.labelMd.copyWith(
-        color: AppColors.onSurfaceVariant,
+        color: context.colors.onSurfaceVariant,
         letterSpacing: 0.8,
       ),
     );

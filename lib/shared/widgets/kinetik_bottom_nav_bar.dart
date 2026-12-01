@@ -1,5 +1,4 @@
 import 'package:gym_member/core/constants/app_constants.dart';
-import 'package:gym_member/core/theme/app_colors.dart';
 import 'package:gym_member/core/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -111,9 +110,8 @@ class _NavTabItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = isSelected
-        ? AppColors.primary
-        : AppColors.onSurfaceVariant;
+    final colors = Theme.of(context).colorScheme;
+    final color = isSelected ? colors.primary : colors.onSurfaceVariant;
 
     return InkWell(
       onTap: onTap,
@@ -149,18 +147,20 @@ class _CenterQrButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+
     return Container(
       width: _Constants.qrButtonSize,
       height: _Constants.qrButtonSize,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         border: Border.all(
-          color: AppColors.surface,
+          color: colors.surface,
           width: 3,
         ),
       ),
       child: Material(
-        color: AppColors.primary,
+        color: colors.primary,
         shape: const CircleBorder(),
         child: InkWell(
           onTap: onTap,
@@ -168,17 +168,17 @@ class _CenterQrButton extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(
+              Icon(
                 Icons.qr_code_2,
                 size: 26,
-                color: AppColors.onPrimary,
+                color: colors.onPrimary,
               ),
               Text(
                 'QR',
                 style: AppTypography.labelSm.copyWith(
                   fontSize: 10,
                   height: 1.1,
-                  color: AppColors.onPrimary,
+                  color: colors.onPrimary,
                   fontWeight: FontWeight.w700,
                 ),
               ),

@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gym_member/core/constants/app_constants.dart';
-import 'package:gym_member/core/theme/app_colors.dart';
+import 'package:gym_member/core/extensions/theme_extensions.dart';
 import 'package:gym_member/core/theme/app_typography.dart';
 import 'package:gym_member/features/fitness/domain/fitness_models.dart';
 import 'package:gym_member/features/fitness/presentation/providers/fitness_provider.dart';
@@ -76,11 +76,13 @@ class _FitnessHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.surface,
+      decoration: BoxDecoration(
+        color: colors.surface,
         border: Border(
-          bottom: BorderSide(color: AppColors.outlineVariant),
+          bottom: BorderSide(color: colors.outlineVariant),
         ),
       ),
       child: SafeArea(
@@ -96,11 +98,18 @@ class _FitnessHeader extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Open Gym', style: AppTypography.headlineMd),
+                  Text(
+                    'Open Gym',
+                    style: AppTypography.headlineMd.copyWith(
+                      color: colors.onSurface,
+                    ),
+                  ),
                   const SizedBox(height: AppConstants.gutterXs),
                   Text(
                     'Senopati Floor • Free Entry',
-                    style: AppTypography.bodySm,
+                    style: AppTypography.bodySm.copyWith(
+                      color: colors.onSurfaceVariant,
+                    ),
                   ),
                 ],
               ),
@@ -110,7 +119,7 @@ class _FitnessHeader extends StatelessWidget {
                   vertical: AppConstants.gutterXs,
                 ),
                 decoration: BoxDecoration(
-                  color: AppColors.successContainer,
+                  color: context.successContainerColor,
                   borderRadius: BorderRadius.circular(AppConstants.radiusFull),
                 ),
                 child: Row(
@@ -119,8 +128,8 @@ class _FitnessHeader extends StatelessWidget {
                     Container(
                       width: 8,
                       height: 8,
-                      decoration: const BoxDecoration(
-                        color: AppColors.success,
+                      decoration: BoxDecoration(
+                        color: context.successColor,
                         shape: BoxShape.circle,
                       ),
                     ),
@@ -128,7 +137,7 @@ class _FitnessHeader extends StatelessWidget {
                     Text(
                       'Open Now',
                       style: AppTypography.labelSm.copyWith(
-                        color: AppColors.onSuccessContainer,
+                        color: context.onSuccessContainerColor,
                       ),
                     ),
                   ],
@@ -149,15 +158,17 @@ class _LiveFloorStatusStrip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Container(
       padding: const EdgeInsets.symmetric(
         horizontal: AppConstants.gutterLg,
         vertical: AppConstants.gutterMd,
       ),
       decoration: BoxDecoration(
-        color: AppColors.surfaceContainer,
+        color: colors.surfaceContainer,
         borderRadius: BorderRadius.circular(AppConstants.radiusLg),
-        border: Border.all(color: AppColors.outlineVariant),
+        border: Border.all(color: colors.outlineVariant),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -165,10 +176,10 @@ class _LiveFloorStatusStrip extends StatelessWidget {
           Expanded(
             child: Row(
               children: [
-                const Icon(
+                Icon(
                   Icons.groups_outlined,
                   size: 20,
-                  color: AppColors.primary,
+                  color: colors.primary,
                 ),
                 const SizedBox(width: AppConstants.gutterMd),
                 Flexible(
@@ -178,6 +189,7 @@ class _LiveFloorStatusStrip extends StatelessWidget {
                       Text(
                         '24 / 60 active',
                         style: AppTypography.titleSm.copyWith(
+                          color: colors.onSurface,
                           fontFeatures: const [FontFeature.tabularFigures()],
                         ),
                       ),
@@ -185,6 +197,7 @@ class _LiveFloorStatusStrip extends StatelessWidget {
                       Text(
                         'Moderate • 06:00–22:00 WIB',
                         style: AppTypography.bodySm.copyWith(
+                          color: colors.onSurfaceVariant,
                           fontFeatures: const [FontFeature.tabularFigures()],
                         ),
                       ),
@@ -200,7 +213,7 @@ class _LiveFloorStatusStrip extends StatelessWidget {
             child: Text(
               'Tap QR',
               style: AppTypography.labelMd.copyWith(
-                color: AppColors.primary,
+                color: colors.primary,
               ),
             ),
           ),
@@ -221,12 +234,14 @@ class _FitnessSubTabSwitcher extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Container(
       padding: const EdgeInsets.all(AppConstants.gutterXs),
       decoration: BoxDecoration(
-        color: AppColors.surfaceContainer,
+        color: colors.surfaceContainer,
         borderRadius: BorderRadius.circular(AppConstants.radiusLg),
-        border: Border.all(color: AppColors.outlineVariant),
+        border: Border.all(color: colors.outlineVariant),
       ),
       child: Row(
         children: [
@@ -239,7 +254,7 @@ class _FitnessSubTabSwitcher extends StatelessWidget {
                   constraints: const BoxConstraints(minHeight: 40),
                   decoration: BoxDecoration(
                     color: FitnessSubTab.values[i] == activeSubTab
-                        ? AppColors.primary
+                        ? colors.primary
                         : Colors.transparent,
                     borderRadius: BorderRadius.circular(AppConstants.radiusMd),
                   ),
@@ -248,8 +263,8 @@ class _FitnessSubTabSwitcher extends StatelessWidget {
                     FitnessSubTab.values[i].label,
                     style: AppTypography.labelMd.copyWith(
                       color: FitnessSubTab.values[i] == activeSubTab
-                          ? AppColors.onPrimary
-                          : AppColors.onSurfaceVariant,
+                          ? colors.onPrimary
+                          : colors.onSurfaceVariant,
                     ),
                   ),
                 ),
@@ -279,6 +294,8 @@ class _ExplorePanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -303,20 +320,23 @@ class _ExplorePanel extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(AppConstants.gutterXl),
             decoration: BoxDecoration(
-              color: AppColors.surfaceContainer,
+              color: colors.surfaceContainer,
               borderRadius: BorderRadius.circular(AppConstants.radiusLg),
-              border: Border.all(color: AppColors.outlineVariant),
+              border: Border.all(color: colors.outlineVariant),
             ),
             child: Column(
               children: [
-                Text('No exercises found', style: AppTypography.titleSm),
+                Text(
+                  'No exercises found',
+                  style: AppTypography.titleSm.copyWith(color: colors.onSurface),
+                ),
                 const SizedBox(height: AppConstants.gutterSm),
                 TextButton(
                   onPressed: onResetFilter,
                   child: Text(
                     'Reset Filter',
                     style: AppTypography.labelMd.copyWith(
-                      color: AppColors.primary,
+                      color: colors.primary,
                     ),
                   ),
                 ),
@@ -351,6 +371,8 @@ class _MuscleFilterChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return GestureDetector(
       onTap: onTap,
       child: AnimatedContainer(
@@ -358,19 +380,17 @@ class _MuscleFilterChip extends StatelessWidget {
         constraints: const BoxConstraints(minHeight: 36),
         padding: const EdgeInsets.symmetric(horizontal: AppConstants.gutterMd),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.primary : AppColors.surfaceContainer,
+          color: isSelected ? colors.primary : colors.surfaceContainer,
           borderRadius: BorderRadius.circular(AppConstants.radiusFull),
           border: isSelected
               ? null
-              : Border.all(color: AppColors.outlineVariant),
+              : Border.all(color: colors.outlineVariant),
         ),
         alignment: Alignment.center,
         child: Text(
           label,
           style: AppTypography.labelSm.copyWith(
-            color: isSelected
-                ? AppColors.onPrimary
-                : AppColors.onSurfaceVariant,
+            color: isSelected ? colors.onPrimary : colors.onSurfaceVariant,
           ),
         ),
       ),
@@ -385,12 +405,14 @@ class _ExerciseCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Container(
       padding: const EdgeInsets.all(AppConstants.gutterLg),
       decoration: BoxDecoration(
-        color: AppColors.surfaceContainer,
+        color: colors.surfaceContainer,
         borderRadius: BorderRadius.circular(AppConstants.radiusLg),
-        border: Border.all(color: AppColors.outlineVariant),
+        border: Border.all(color: colors.outlineVariant),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -399,9 +421,17 @@ class _ExerciseCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(item.name, style: AppTypography.titleSm),
+                Text(
+                  item.name,
+                  style: AppTypography.titleSm.copyWith(color: colors.onSurface),
+                ),
                 const SizedBox(height: AppConstants.gutterXs),
-                Text(item.targetAndEquipment, style: AppTypography.bodySm),
+                Text(
+                  item.targetAndEquipment,
+                  style: AppTypography.bodySm.copyWith(
+                    color: colors.onSurfaceVariant,
+                  ),
+                ),
               ],
             ),
           ),
@@ -412,13 +442,13 @@ class _ExerciseCard extends StatelessWidget {
               vertical: AppConstants.gutterXs,
             ),
             decoration: BoxDecoration(
-              color: AppColors.surfaceContainerHigh,
+              color: colors.surfaceContainerHigh,
               borderRadius: BorderRadius.circular(AppConstants.radiusFull),
             ),
             child: Text(
               item.mechanicTag,
               style: AppTypography.labelSm.copyWith(
-                color: AppColors.onSurfaceVariant,
+                color: colors.onSurfaceVariant,
               ),
             ),
           ),
@@ -457,19 +487,20 @@ class _EquipmentCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
     final bgColor = item.isPrimaryHighlight
-        ? AppColors.primaryContainer
-        : AppColors.successContainer;
+        ? colors.primaryContainer
+        : context.successContainerColor;
     final fgColor = item.isPrimaryHighlight
-        ? AppColors.onPrimaryContainer
-        : AppColors.onSuccessContainer;
+        ? colors.onPrimaryContainer
+        : context.onSuccessContainerColor;
 
     return Container(
       padding: const EdgeInsets.all(AppConstants.gutterLg),
       decoration: BoxDecoration(
-        color: AppColors.surfaceContainer,
+        color: colors.surfaceContainer,
         borderRadius: BorderRadius.circular(AppConstants.radiusLg),
-        border: Border.all(color: AppColors.outlineVariant),
+        border: Border.all(color: colors.outlineVariant),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -478,9 +509,17 @@ class _EquipmentCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(item.name, style: AppTypography.titleSm),
+                Text(
+                  item.name,
+                  style: AppTypography.titleSm.copyWith(color: colors.onSurface),
+                ),
                 const SizedBox(height: AppConstants.gutterXs),
-                Text(item.zoneAndUnits, style: AppTypography.bodySm),
+                Text(
+                  item.zoneAndUnits,
+                  style: AppTypography.bodySm.copyWith(
+                    color: colors.onSurfaceVariant,
+                  ),
+                ),
               ],
             ),
           ),

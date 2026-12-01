@@ -1,15 +1,14 @@
 import 'package:google_fonts/google_fonts.dart';
-import 'package:gym_member/core/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Typography tokens from DESIGN.md for Kinetik Studio.
+/// Typography tokens from DESIGN.md / DESIGN_LIGHT.md for Kinetik Studio.
+/// Colors are left unset so widgets inherit the active ThemeData ColorScheme.
 abstract final class AppTypography {
   static TextStyle get headlineLg => GoogleFonts.wixMadeforDisplay(
     fontSize: 28,
     fontWeight: FontWeight.w700,
     height: 34 / 28,
     letterSpacing: -0.3,
-    color: AppColors.onSurface,
   );
 
   static TextStyle get headlineMd => GoogleFonts.wixMadeforDisplay(
@@ -17,7 +16,6 @@ abstract final class AppTypography {
     fontWeight: FontWeight.w600,
     height: 28 / 22,
     letterSpacing: -0.2,
-    color: AppColors.onSurface,
   );
 
   static TextStyle get headlineSm => GoogleFonts.wixMadeforDisplay(
@@ -25,7 +23,6 @@ abstract final class AppTypography {
     fontWeight: FontWeight.w600,
     height: 24 / 18,
     letterSpacing: -0.1,
-    color: AppColors.onSurface,
   );
 
   static TextStyle get titleLg => GoogleFonts.instrumentSans(
@@ -33,7 +30,6 @@ abstract final class AppTypography {
     fontWeight: FontWeight.w600,
     height: 24 / 18,
     letterSpacing: 0,
-    color: AppColors.onSurface,
   );
 
   static TextStyle get titleMd => GoogleFonts.instrumentSans(
@@ -41,7 +37,6 @@ abstract final class AppTypography {
     fontWeight: FontWeight.w600,
     height: 22 / 16,
     letterSpacing: 0,
-    color: AppColors.onSurface,
   );
 
   static TextStyle get titleSm => GoogleFonts.instrumentSans(
@@ -49,7 +44,6 @@ abstract final class AppTypography {
     fontWeight: FontWeight.w600,
     height: 20 / 14,
     letterSpacing: 0,
-    color: AppColors.onSurface,
   );
 
   static TextStyle get bodyMd => GoogleFonts.instrumentSans(
@@ -57,7 +51,6 @@ abstract final class AppTypography {
     fontWeight: FontWeight.w400,
     height: 20 / 14,
     letterSpacing: 0,
-    color: AppColors.onSurface,
   );
 
   static TextStyle get bodySm => GoogleFonts.instrumentSans(
@@ -65,7 +58,6 @@ abstract final class AppTypography {
     fontWeight: FontWeight.w400,
     height: 16 / 12,
     letterSpacing: 0,
-    color: AppColors.onSurfaceVariant,
   );
 
   static TextStyle get labelMd => GoogleFonts.instrumentSans(
@@ -73,7 +65,6 @@ abstract final class AppTypography {
     fontWeight: FontWeight.w600,
     height: 16 / 12,
     letterSpacing: 0.2,
-    color: AppColors.onSurface,
   );
 
   static TextStyle get labelSm => GoogleFonts.instrumentSans(
@@ -81,7 +72,6 @@ abstract final class AppTypography {
     fontWeight: FontWeight.w500,
     height: 16 / 12,
     letterSpacing: 0.3,
-    color: AppColors.onSurface,
   );
 
   static TextStyle get monoLg => GoogleFonts.splineSansMono(
@@ -89,7 +79,6 @@ abstract final class AppTypography {
     fontWeight: FontWeight.w600,
     height: 34 / 28,
     letterSpacing: -0.5,
-    color: AppColors.onSurface,
     fontFeatures: const [FontFeature.tabularFigures()],
   );
 
@@ -98,7 +87,6 @@ abstract final class AppTypography {
     fontWeight: FontWeight.w600,
     height: 22 / 16,
     letterSpacing: 0,
-    color: AppColors.onSurface,
     fontFeatures: const [FontFeature.tabularFigures()],
   );
 
@@ -107,7 +95,6 @@ abstract final class AppTypography {
     fontWeight: FontWeight.w500,
     height: 16 / 12,
     letterSpacing: 0.2,
-    color: AppColors.primary,
     fontFeatures: const [FontFeature.tabularFigures()],
   );
 }

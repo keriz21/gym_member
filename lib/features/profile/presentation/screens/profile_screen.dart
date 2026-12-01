@@ -121,6 +121,8 @@ class _MemberIdentityCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
 
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Container(
       padding: const EdgeInsets.all(AppConstants.gutterXl),
       decoration: BoxDecoration(
@@ -171,13 +173,17 @@ class _MemberIdentityCard extends StatelessWidget {
               vertical: AppConstants.gutterXs,
             ),
             decoration: BoxDecoration(
-              color: AppColors.successContainer,
+              color: isDark
+                  ? AppColors.successContainer
+                  : AppColors.lightSuccessContainer,
               borderRadius: BorderRadius.circular(AppConstants.radiusFull),
             ),
             child: Text(
               'Active',
               style: AppTypography.labelSm.copyWith(
-                color: AppColors.onSuccessContainer,
+                color: isDark
+                    ? AppColors.onSuccessContainer
+                    : AppColors.lightOnSuccessContainer,
               ),
             ),
           ),
@@ -247,8 +253,8 @@ class _AppearanceSettingsCard extends StatelessWidget {
           ),
           Switch.adaptive(
             value: isDark,
-            activeTrackColor: AppColors.primary,
-            activeThumbColor: AppColors.onPrimary,
+            activeTrackColor: colors.primary,
+            activeThumbColor: colors.onPrimary,
             onChanged: onDarkModeChanged,
           ),
         ],

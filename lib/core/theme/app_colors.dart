@@ -40,14 +40,35 @@ abstract final class AppColors {
   static const Color errorContainer = Color(0xFF68000A);
   static const Color onErrorContainer = Color(0xFFFFB3AD);
 
-  // Light Mode Surfaces & Typography
-  static const Color lightSurface = Color(0xFFF6F7F9);
-  static const Color lightSurfaceContainerLow = Color(0xFFFFFFFF);
-  static const Color lightSurfaceContainer = Color(0xFFFFFFFF);
-  static const Color lightSurfaceContainerHigh = Color(0xFFECEEF2);
-  static const Color lightOnSurface = Color(0xFF0D0E11);
-  static const Color lightOnSurfaceVariant = Color(0xFF5A6070);
-  static const Color lightOutlineVariant = Color(0xFFDCDFE6);
-  static const Color lightPrimary = Color(0xFF5A7D00);
+  // Light Mode Surfaces, Typography & Semantic States (docs/DESIGN_LIGHT.md)
+  static const Color lightPrimary = Color(0xFF4D6700);
   static const Color lightOnPrimary = Color(0xFFFFFFFF);
+  static const Color lightPrimaryContainer = Color(0xFFC8FF3D);
+  static const Color lightOnPrimaryContainer = Color(0xFF577400);
+
+  static const Color lightSurface = Color(0xFFF9F9FF);
+  static const Color lightSurfaceContainerLowest = Color(0xFFFFFFFF);
+  static const Color lightSurfaceContainerLow = Color(0xFFF3F3FA);
+  static const Color lightSurfaceContainer = Color(0xFFEDEDF4);
+  static const Color lightSurfaceContainerHigh = Color(0xFFE8E7EF);
+
+  static const Color lightOnSurface = Color(0xFF1A1B21);
+  static const Color lightOnSurfaceVariant = Color(0xFF434934);
+  static const Color lightOutline = Color(0xFF747A62);
+  static const Color lightOutlineVariant = Color(0xFFC3C9AE);
+
+  static const Color lightSuccess = Color(0xFF006E2F);
+  static const Color lightOnSuccess = Color(0xFFFFFFFF);
+  static const Color lightSuccessContainer = Color(0xFF6BFF8F);
+  static const Color lightOnSuccessContainer = Color(0xFF002109);
+
+  static const Color lightWarning = Color(0xFF855300);
+  static const Color lightOnWarning = Color(0xFFFFFFFF);
+  static const Color lightWarningContainer = Color(0xFFFFDDB8);
+  static const Color lightOnWarningContainer = Color(0xFF2A1700);
+
+  static const Color lightError = Color(0xFFB91A24);
+  static const Color lightOnError = Color(0xFFFFFFFF);
+  static const Color lightErrorContainer = Color(0xFFFFDAD7);
+  static const Color lightOnErrorContainer = Color(0xFF930013);
 }

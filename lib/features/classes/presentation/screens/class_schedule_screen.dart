@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gym_member/core/constants/app_constants.dart';
-import 'package:gym_member/core/theme/app_colors.dart';
+import 'package:gym_member/core/extensions/theme_extensions.dart';
 import 'package:gym_member/core/theme/app_typography.dart';
 import 'package:gym_member/features/classes/data/seed_classes.dart';
 import 'package:gym_member/features/classes/domain/class_schedule.dart';
@@ -72,11 +72,13 @@ class _ScheduleHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.surface,
+      decoration: BoxDecoration(
+        color: colors.surface,
         border: Border(
-          bottom: BorderSide(color: AppColors.outlineVariant),
+          bottom: BorderSide(color: colors.outlineVariant),
         ),
       ),
       child: SafeArea(
@@ -92,17 +94,24 @@ class _ScheduleHeader extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Class Schedule', style: AppTypography.headlineMd),
+                  Text(
+                    'Class Schedule',
+                    style: AppTypography.headlineMd.copyWith(
+                      color: colors.onSurface,
+                    ),
+                  ),
                   const SizedBox(height: AppConstants.gutterXs),
                   Text(
                     'November 2026 • Senopati',
-                    style: AppTypography.bodySm,
+                    style: AppTypography.bodySm.copyWith(
+                      color: colors.onSurfaceVariant,
+                    ),
                   ),
                 ],
               ),
               Text(
                 '$remainingQuota left',
-                style: AppTypography.monoSm,
+                style: AppTypography.monoSm.copyWith(color: colors.primary),
               ),
             ],
           ),
@@ -154,7 +163,8 @@ class _DateStripButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fg = isSelected ? AppColors.onPrimary : AppColors.onSurfaceVariant;
+    final colors = context.colors;
+    final fg = isSelected ? colors.onPrimary : colors.onSurfaceVariant;
 
     return GestureDetector(
       onTap: onTap,
@@ -162,11 +172,11 @@ class _DateStripButton extends StatelessWidget {
         duration: AppConstants.fastMotion,
         padding: const EdgeInsets.symmetric(vertical: AppConstants.gutterSm),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.primary : AppColors.surfaceContainer,
+          color: isSelected ? colors.primary : colors.surfaceContainer,
           borderRadius: BorderRadius.circular(AppConstants.radiusMd),
           border: isSelected
               ? null
-              : Border.all(color: AppColors.outlineVariant),
+              : Border.all(color: colors.outlineVariant),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -230,6 +240,8 @@ class _FilterChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return GestureDetector(
       onTap: onTap,
       child: AnimatedContainer(
@@ -240,19 +252,17 @@ class _FilterChip extends StatelessWidget {
           vertical: AppConstants.gutterXs,
         ),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.primary : AppColors.surfaceContainer,
+          color: isSelected ? colors.primary : colors.surfaceContainer,
           borderRadius: BorderRadius.circular(AppConstants.radiusFull),
           border: isSelected
               ? null
-              : Border.all(color: AppColors.outlineVariant),
+              : Border.all(color: colors.outlineVariant),
         ),
         alignment: Alignment.center,
         child: Text(
           label,
           style: AppTypography.labelMd.copyWith(
-            color: isSelected
-                ? AppColors.onPrimary
-                : AppColors.onSurfaceVariant,
+            color: isSelected ? colors.onPrimary : colors.onSurfaceVariant,
           ),
         ),
       ),
@@ -271,12 +281,14 @@ class _ClassCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Container(
       padding: const EdgeInsets.all(AppConstants.gutterLg),
       decoration: BoxDecoration(
-        color: AppColors.surfaceContainer,
+        color: colors.surfaceContainer,
         borderRadius: BorderRadius.circular(AppConstants.radiusLg),
-        border: Border.all(color: AppColors.outlineVariant),
+        border: Border.all(color: colors.outlineVariant),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -292,13 +304,23 @@ class _ClassCard extends StatelessWidget {
                     Text(
                       item.timeAndDuration,
                       style: AppTypography.monoSm.copyWith(
-                        color: AppColors.onSurfaceVariant,
+                        color: colors.onSurfaceVariant,
                       ),
                     ),
                     const SizedBox(height: AppConstants.gutterXs),
-                    Text(item.title, style: AppTypography.titleMd),
+                    Text(
+                      item.title,
+                      style: AppTypography.titleMd.copyWith(
+                        color: colors.onSurface,
+                      ),
+                    ),
                     const SizedBox(height: AppConstants.gutterXs),
-                    Text(item.instructorAndRoom, style: AppTypography.bodySm),
+                    Text(
+                      item.instructorAndRoom,
+                      style: AppTypography.bodySm.copyWith(
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -312,7 +334,12 @@ class _ClassCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(item.equipmentNote, style: AppTypography.bodySm),
+              Text(
+                item.equipmentNote,
+                style: AppTypography.bodySm.copyWith(
+                  color: colors.onSurfaceVariant,
+                ),
+              ),
               _BookingActionButton(
                 item: item,
                 onTap: onActionTap,
@@ -332,11 +359,13 @@ class _SpotsBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     if (item.isFull) {
       return Text(
         'Full',
         style: AppTypography.labelSm.copyWith(
-          color: AppColors.onSurfaceVariant,
+          color: colors.onSurfaceVariant,
         ),
       );
     }
@@ -348,13 +377,13 @@ class _SpotsBadge extends StatelessWidget {
           vertical: AppConstants.gutterXs,
         ),
         decoration: BoxDecoration(
-          color: AppColors.warningContainer,
+          color: context.warningContainerColor,
           borderRadius: BorderRadius.circular(AppConstants.radiusFull),
         ),
         child: Text(
           '${item.spotsLeft} spots left',
           style: AppTypography.labelSm.copyWith(
-            color: AppColors.onWarningContainer,
+            color: context.onWarningContainerColor,
           ),
         ),
       );
@@ -364,8 +393,8 @@ class _SpotsBadge extends StatelessWidget {
       '${item.spotsLeft} spots left',
       style: AppTypography.labelSm.copyWith(
         color: item.isLowSpots
-            ? AppColors.warning
-            : AppColors.onSurfaceVariant,
+            ? context.warningColor
+            : colors.onSurfaceVariant,
       ),
     );
   }
@@ -382,6 +411,8 @@ class _BookingActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     if (item.isFull) {
       return Container(
         constraints: const BoxConstraints(minHeight: 40),
@@ -390,15 +421,15 @@ class _BookingActionButton extends StatelessWidget {
           vertical: AppConstants.gutterXs,
         ),
         decoration: BoxDecoration(
-          color: AppColors.surfaceContainerHigh,
+          color: colors.surfaceContainerHigh,
           borderRadius: BorderRadius.circular(AppConstants.radiusMd),
-          border: Border.all(color: AppColors.outlineVariant),
+          border: Border.all(color: colors.outlineVariant),
         ),
         alignment: Alignment.center,
         child: Text(
           'Full',
           style: AppTypography.labelMd.copyWith(
-            color: AppColors.onSurfaceVariant,
+            color: colors.onSurfaceVariant,
           ),
         ),
       );
@@ -406,7 +437,7 @@ class _BookingActionButton extends StatelessWidget {
 
     if (item.isBooked) {
       return Material(
-        color: AppColors.primaryContainer,
+        color: colors.primaryContainer,
         borderRadius: BorderRadius.circular(AppConstants.radiusMd),
         child: InkWell(
           onTap: onTap,
@@ -419,13 +450,13 @@ class _BookingActionButton extends StatelessWidget {
             ),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(AppConstants.radiusMd),
-              border: Border.all(color: AppColors.outlineVariant),
+              border: Border.all(color: colors.outlineVariant),
             ),
             alignment: Alignment.center,
             child: Text(
               'Booked',
               style: AppTypography.labelMd.copyWith(
-                color: AppColors.onPrimaryContainer,
+                color: colors.onPrimaryContainer,
               ),
             ),
           ),
@@ -434,7 +465,7 @@ class _BookingActionButton extends StatelessWidget {
     }
 
     return Material(
-      color: AppColors.primary,
+      color: colors.primary,
       borderRadius: BorderRadius.circular(AppConstants.radiusMd),
       child: InkWell(
         onTap: onTap,
@@ -449,7 +480,7 @@ class _BookingActionButton extends StatelessWidget {
           child: Text(
             'Book',
             style: AppTypography.labelMd.copyWith(
-              color: AppColors.onPrimary,
+              color: colors.onPrimary,
             ),
           ),
         ),
@@ -465,36 +496,40 @@ class _EmptyClassesState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Container(
       padding: const EdgeInsets.all(AppConstants.gutterXl),
       decoration: BoxDecoration(
-        color: AppColors.surfaceContainer,
+        color: colors.surfaceContainer,
         borderRadius: BorderRadius.circular(AppConstants.radiusLg),
-        border: Border.all(color: AppColors.outlineVariant),
+        border: Border.all(color: colors.outlineVariant),
       ),
       child: Column(
         children: [
-          const Icon(
+          Icon(
             Icons.event_busy_outlined,
             size: 32,
-            color: AppColors.onSurfaceVariant,
+            color: colors.onSurfaceVariant,
           ),
           const SizedBox(height: AppConstants.gutterSm),
           Text(
             'No classes in this category',
-            style: AppTypography.titleSm,
+            style: AppTypography.titleSm.copyWith(color: colors.onSurface),
           ),
           const SizedBox(height: AppConstants.gutterXs),
           Text(
             'Try selecting All disciplines for this date.',
-            style: AppTypography.bodySm,
+            style: AppTypography.bodySm.copyWith(
+              color: colors.onSurfaceVariant,
+            ),
           ),
           const SizedBox(height: AppConstants.gutterMd),
           TextButton(
             onPressed: onReset,
             child: Text(
               'Show All Classes',
-              style: AppTypography.labelMd.copyWith(color: AppColors.primary),
+              style: AppTypography.labelMd.copyWith(color: colors.primary),
             ),
           ),
         ],

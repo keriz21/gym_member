@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gym_member/core/constants/app_constants.dart';
-import 'package:gym_member/core/theme/app_colors.dart';
+import 'package:gym_member/core/extensions/theme_extensions.dart';
 import 'package:gym_member/core/theme/app_typography.dart';
 import 'package:gym_member/features/history/domain/check_in_record.dart';
 import 'package:gym_member/features/history/presentation/providers/history_provider.dart';
@@ -15,6 +15,7 @@ class VisitHistoryScreen extends ConsumerWidget {
     final state = ref.watch(historyProvider);
     final notifier = ref.read(historyProvider.notifier);
     final visibleRecords = state.visibleRecords;
+    final colors = context.colors;
 
     return Column(
       children: [
@@ -46,7 +47,7 @@ class VisitHistoryScreen extends ConsumerWidget {
                     Text(
                       'RECENT CHECK-INS',
                       style: AppTypography.labelMd.copyWith(
-                        color: AppColors.onSurfaceVariant,
+                        color: colors.onSurfaceVariant,
                         letterSpacing: 0.8,
                       ),
                     ),
@@ -56,7 +57,7 @@ class VisitHistoryScreen extends ConsumerWidget {
                         child: Text(
                           'Show All',
                           style: AppTypography.labelMd.copyWith(
-                            color: AppColors.primary,
+                            color: colors.primary,
                           ),
                         ),
                       ),
@@ -92,11 +93,13 @@ class _HistoryHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.surface,
+      decoration: BoxDecoration(
+        color: colors.surface,
         border: Border(
-          bottom: BorderSide(color: AppColors.outlineVariant),
+          bottom: BorderSide(color: colors.outlineVariant),
         ),
       ),
       child: SafeArea(
@@ -112,18 +115,25 @@ class _HistoryHeader extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Visit History', style: AppTypography.headlineMd),
+                  Text(
+                    'Visit History',
+                    style: AppTypography.headlineMd.copyWith(
+                      color: colors.onSurface,
+                    ),
+                  ),
                   const SizedBox(height: AppConstants.gutterXs),
                   Text(
                     'Consistency & studio check-ins',
-                    style: AppTypography.bodySm,
+                    style: AppTypography.bodySm.copyWith(
+                      color: colors.onSurfaceVariant,
+                    ),
                   ),
                 ],
               ),
-              const Icon(
+              Icon(
                 Icons.insights,
                 size: 22,
-                color: AppColors.onSurfaceVariant,
+                color: colors.onSurfaceVariant,
               ),
             ],
           ),
@@ -182,12 +192,14 @@ class _MetricCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Container(
       padding: const EdgeInsets.all(AppConstants.gutterLg),
       decoration: BoxDecoration(
-        color: AppColors.surfaceContainer,
+        color: colors.surfaceContainer,
         borderRadius: BorderRadius.circular(AppConstants.radiusLg),
-        border: Border.all(color: AppColors.outlineVariant),
+        border: Border.all(color: colors.outlineVariant),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -199,16 +211,17 @@ class _MetricCard extends StatelessWidget {
               Text(
                 label,
                 style: AppTypography.labelSm.copyWith(
-                  color: AppColors.onSurfaceVariant,
+                  color: colors.onSurfaceVariant,
                 ),
               ),
-              Icon(icon, size: 20, color: AppColors.primary),
+              Icon(icon, size: 20, color: colors.primary),
             ],
           ),
           const SizedBox(height: AppConstants.gutterMd),
           Text(
             value,
             style: AppTypography.headlineSm.copyWith(
+              color: colors.onSurface,
               fontFeatures: const [FontFeature.tabularFigures()],
             ),
           ),
@@ -237,24 +250,28 @@ class _MonthlyCalendarCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
     final totalCells = _leadingEmptyDays + _totalDays;
 
     return Container(
       padding: const EdgeInsets.all(AppConstants.gutterLg),
       decoration: BoxDecoration(
-        color: AppColors.surfaceContainer,
+        color: colors.surfaceContainer,
         borderRadius: BorderRadius.circular(AppConstants.radiusLg),
-        border: Border.all(color: AppColors.outlineVariant),
+        border: Border.all(color: colors.outlineVariant),
       ),
       child: Column(
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('November 2026', style: AppTypography.titleMd),
+              Text(
+                'November 2026',
+                style: AppTypography.titleMd.copyWith(color: colors.onSurface),
+              ),
               Text(
                 '$monthlyVisits check-ins',
-                style: AppTypography.labelSm.copyWith(color: AppColors.primary),
+                style: AppTypography.labelSm.copyWith(color: colors.primary),
               ),
             ],
           ),
@@ -271,7 +288,7 @@ class _MonthlyCalendarCard extends StatelessWidget {
                       child: Text(
                         label,
                         style: AppTypography.labelSm.copyWith(
-                          color: AppColors.onSurfaceVariant,
+                          color: colors.onSurfaceVariant,
                         ),
                       ),
                     ),
@@ -327,20 +344,22 @@ class _CalendarDayCell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     final textColor = isSelected
-        ? AppColors.onPrimary
-        : (hasCheckIn ? AppColors.onSurface : AppColors.onSurfaceVariant);
+        ? colors.onPrimary
+        : (hasCheckIn ? colors.onSurface : colors.onSurfaceVariant);
 
     final dotColor = isSelected
-        ? AppColors.onPrimary
-        : (hasCheckIn ? AppColors.primary : Colors.transparent);
+        ? colors.onPrimary
+        : (hasCheckIn ? colors.primary : Colors.transparent);
 
     return GestureDetector(
       onTap: onTap,
       child: AnimatedContainer(
         duration: AppConstants.fastMotion,
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.primary : Colors.transparent,
+          color: isSelected ? colors.primary : Colors.transparent,
           borderRadius: BorderRadius.circular(AppConstants.radiusMd),
         ),
         child: Column(
@@ -373,12 +392,14 @@ class _CheckInLogCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Container(
       padding: const EdgeInsets.all(AppConstants.gutterLg),
       decoration: BoxDecoration(
-        color: AppColors.surfaceContainer,
+        color: colors.surfaceContainer,
         borderRadius: BorderRadius.circular(AppConstants.radiusLg),
-        border: Border.all(color: AppColors.outlineVariant),
+        border: Border.all(color: colors.outlineVariant),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -391,19 +412,22 @@ class _CheckInLogCard extends StatelessWidget {
                   record.dateAndTimeLabel,
                   style: AppTypography.monoSm.copyWith(
                     color: record.isToday
-                        ? AppColors.primary
-                        : AppColors.onSurfaceVariant,
+                        ? colors.primary
+                        : colors.onSurfaceVariant,
                   ),
                 ),
                 const SizedBox(height: AppConstants.gutterXs),
-                Text(record.title, style: AppTypography.titleSm),
+                Text(
+                  record.title,
+                  style: AppTypography.titleSm.copyWith(color: colors.onSurface),
+                ),
               ],
             ),
           ),
-          const Icon(
+          Icon(
             Icons.check_circle,
             size: 20,
-            color: AppColors.success,
+            color: context.successColor,
           ),
         ],
       ),
@@ -422,25 +446,29 @@ class _EmptyDateLog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Container(
       padding: const EdgeInsets.all(AppConstants.gutterLg),
       decoration: BoxDecoration(
-        color: AppColors.surfaceContainer,
+        color: colors.surfaceContainer,
         borderRadius: BorderRadius.circular(AppConstants.radiusLg),
-        border: Border.all(color: AppColors.outlineVariant),
+        border: Border.all(color: colors.outlineVariant),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
             'No check-in logged on Nov $selectedDay',
-            style: AppTypography.bodySm,
+            style: AppTypography.bodySm.copyWith(
+              color: colors.onSurfaceVariant,
+            ),
           ),
           TextButton(
             onPressed: onShowAll,
             child: Text(
               'Show All',
-              style: AppTypography.labelMd.copyWith(color: AppColors.primary),
+              style: AppTypography.labelMd.copyWith(color: colors.primary),
             ),
           ),
         ],

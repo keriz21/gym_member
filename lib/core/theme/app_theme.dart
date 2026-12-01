@@ -61,18 +61,21 @@ abstract final class AppTheme {
     const colorScheme = ColorScheme.light(
       primary: AppColors.lightPrimary,
       onPrimary: AppColors.lightOnPrimary,
-      primaryContainer: AppColors.onPrimaryContainer,
-      onPrimaryContainer: AppColors.primaryContainer,
+      primaryContainer: AppColors.lightPrimaryContainer,
+      onPrimaryContainer: AppColors.lightOnPrimaryContainer,
       surface: AppColors.lightSurface,
+      surfaceContainerLowest: AppColors.lightSurfaceContainerLowest,
       surfaceContainerLow: AppColors.lightSurfaceContainerLow,
       surfaceContainer: AppColors.lightSurfaceContainer,
       surfaceContainerHigh: AppColors.lightSurfaceContainerHigh,
       onSurface: AppColors.lightOnSurface,
       onSurfaceVariant: AppColors.lightOnSurfaceVariant,
-      outline: AppColors.outline,
+      outline: AppColors.lightOutline,
       outlineVariant: AppColors.lightOutlineVariant,
-      error: AppColors.error,
-      onError: AppColors.lightOnPrimary,
+      error: AppColors.lightError,
+      onError: AppColors.lightOnError,
+      errorContainer: AppColors.lightErrorContainer,
+      onErrorContainer: AppColors.lightOnErrorContainer,
     );
 
     return ThemeData(
